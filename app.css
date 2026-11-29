@@ -99,3 +99,8 @@ html[data-theme="classic"] .section-head{margin-top:50px}
 .first-case-stakeholders dt{grid-row:1;font-weight:750}
 .first-case-stakeholders dd{grid-row:2;margin:0}
 @media(max-width:650px){.first-case-stakeholders dl{display:block}.first-case-stakeholders dd{margin:2px 0 12px}}
+.training-review ol{margin:0;padding-inline-start:1.25em}
+.training-review li+li{margin-top:10px}
+.training-review li span{display:block}
+#case-reflection-form{margin-top:20px}
+#case-reflection-form textarea{min-height:86px}
