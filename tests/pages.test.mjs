@@ -10,9 +10,9 @@ test('GitHub-Pages-Einstieg benutzt relative Assets und vollständigen statische
   const css=readFileSync(new URL('../app.css',import.meta.url),'utf8');
   const content=JSON.parse(readFileSync(new URL('../content.json',import.meta.url),'utf8'));
   assert.match(html,/data-static-preview="true"/);
-  assert.match(html,/href="\.\/app\.css"/);
-  assert.match(html,/src="\.\/app\.js"/);
-  assert.match(script,/fetch\('\.\/content\.json'\)/);
+  assert.match(html,/href="\.\/app\.css(?:\?v=[a-f0-9]+)?"/);
+  assert.match(html,/src="\.\/app\.js(?:\?v=[a-f0-9]+)?"/);
+  assert.match(script,/fetch\('\.\/content\.json'(?:,\{cache:'no-cache'\})?\)/);
   assert.match(script,/localStorage\.setItem/);
   assert.match(script,/\.\/assets\/worlds\/\$\{esc\(icon\)\}\.png/);
   assert.match(script,/\.\/assets\/nav\/\$\{icon\}\.svg/);
