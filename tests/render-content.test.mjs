@@ -120,6 +120,8 @@ test('Leitfall zeigt den neuen Befund erst nach der ersten Entscheidung und verg
   const opening=render('firstCase={}; firstCasePage()');
   assert.match(opening,/assets\/tasks\/shift.jpg/);
   assert.match(opening,/12 von durchschnittlich 80/);
+  assert.match(opening,/Wähle genau zwei Personen/);
+  assert.doesNotMatch(opening,/24\.000/);
   assert.doesNotMatch(opening,/Vier von sieben Befragten/);
   const followUp=render("firstCase={first:{option:0,reason:'& erste Begründung'}}; firstCasePage()");
   assert.match(followUp,/Vier von sieben Befragten/);
@@ -134,6 +136,19 @@ test('Leitfall zeigt den neuen Befund erst nach der ersten Entscheidung und verg
   assert.match(comparison,/Arbeitsprobe herunterladen/);
   assert.match(comparison,/Teste dein Urteil in einem neuen Fall/);
   assert.match(comparison,/Welcher Befund hat dein Urteil verändert oder bestärkt/);
+});
+
+test('Im Schichtfall bestimmt die Gesprächsauswahl, was vor der Entscheidung sichtbar ist',()=>{
+  const briefing=render('firstCase={contacts:[0,1]}; firstCasePage()');
+  assert.match(briefing,/Kinderbetreuung/);
+  assert.match(briefing,/20 Dienste/);
+  assert.doesNotMatch(briefing,/24\.000/);
+  for(const [option,expected] of ['Bonus wurde vier Wochen','sanken von 20 auf elf','lagen bei 19'].entries()){
+    const next=render(`firstCase={contacts:[0,1],first:{option:${option},reason:'Entwurf'}}; firstCasePage()`);
+    assert.ok(next.includes(expected));
+    assert.match(next,/Das ausgelassene Gespräch öffnen · Eva/);
+    assert.match(next,/24\.000/);
+  }
 });
 
 test('Anschlussfall gibt je nach Empfehlung eine eigene Rückmeldung',()=>{
