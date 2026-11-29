@@ -750,6 +750,13 @@
         "EVD-004"
       ],
       "caseId": "CASE-009",
+      "workflow": [
+        {
+          "title": "KI-Einsatz in Recruiting und Personalservice prüfen",
+          "instructions": "Bearbeite beide vorgegebenen Bereiche. Schreibe für jeden eine Zeile: Bereich → Aufgabe → KI-Werkzeug → mögliche Folge eines Fehlers. Übernimm Aufgabe und Werkzeug aus den Falldaten. Erkläre mit eigenen Worten, wer durch einen Fehler betroffen wäre und was passieren könnte.",
+          "executive": "Vergleiche, in welchem Bereich ein Fehler schwerer wiegen würde. Begründe deine Einschätzung."
+        }
+      ],
       "relatedPromptIds": [
         "PROMPT-10",
         "PROMPT-04"
@@ -1690,7 +1697,7 @@
     {
       "id": "CASE-009",
       "title": "KI-Schulung nach Rolle",
-      "scenario": "Für 240 fiktive Beschäftigte ist eine gemeinsame zweistündige KI-Schulung geplant. Tätigkeiten, Systeme und Risiken unterscheiden sich deutlich.",
+      "scenario": "Für 240 fiktive Beschäftigte ist eine gemeinsame zweistündige KI-Schulung geplant. Für diese Übung sind zwei Bereiche vorgegeben: Das Recruiting nutzt einen KI-Schreibassistenten für Entwürfe von Stellenanzeigen. Der Personalservice nutzt einen internen KI-Chatbot für Entwürfe von Antworten auf Fragen zum Urlaubsanspruch.",
       "metrics": "240 Personen · 2 Stunden geplant",
       "options": [
         "Rollenpfade entwickeln",
@@ -2092,7 +2099,7 @@
       "level": 1,
       "skillId": "SKILL-002",
       "question": "Erfasse Rollen, genutzte KI-Systeme und mögliche Auswirkungen.",
-      "instructions": "Wähle zwei Rollen aus dem Unternehmen. Nenne je Rolle eine Aufgabe, ein denkbares KI-Werkzeug und eine mögliche Fehlerfolge. Markiere angenommene Nutzungen als Beispiele.",
+      "instructions": "Bearbeite die beiden Bereiche aus dem Fall: Recruiting und Personalservice. Nenne je Bereich die vorgegebene Aufgabe, das vorgegebene KI-Werkzeug und eine mögliche Folge, wenn der Entwurf einen Fehler enthält.",
       "hint": "Eine starke Arbeit zu AI Literacy & Human Oversight trennt Fakt und Annahme, begründet eine Alternative, nennt ein Risiko und definiert ein beobachtbares Review."
     },
     {
