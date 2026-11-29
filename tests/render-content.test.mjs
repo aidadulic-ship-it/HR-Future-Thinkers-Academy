@@ -95,12 +95,13 @@ test('Grill-me ist über das Practice Studio und den Lehrendenbereich erreichbar
   assert.match(teaching,/id="grill-library"/);
 });
 
-test('Spiel ist direkt sichtbar und öffnet die erste von 60 Fragen',()=>{
+test('Startseite führt direkt zum interaktiven Fall und das Spiel öffnet die erste von 60 Fragen',()=>{
   const home=render('pathPage()');
-  assert.match(home,/HR Mastermind spielen/);
+  assert.match(home,/Triff deine erste HR-Entscheidung/);
+  assert.match(home,/data-action="start-first-case"/);
   assert.equal((home.match(/data-action=/g)||[]).length,2);
   assert.doesNotMatch(home,/Gespeicherte Antworten löschen/);
-  assert.match(home,/data-action="start-game"/);
+  assert.match(render('practicePage()'),/data-action="start-game"/);
   const game=render(`state.page='practice'; state.selected={type:'game'}; practicePage()`);
   assert.match(game,/HR Mastermind/);
   assert.match(game,/1\/60/);
@@ -113,4 +114,19 @@ test('Spiel ist direkt sichtbar und öffnet die erste von 60 Fragen',()=>{
   assert.match(game,/data-action="save-game"/);
   assert.match(game,/data-action="next-game"/);
   assert.equal((game.match(/data-action="game-level"/g)||[]).length,5);
+});
+
+test('Leitfall zeigt den neuen Befund erst nach der ersten Entscheidung und vergleicht beide Begründungen',()=>{
+  const opening=render('firstCase={}; firstCasePage()');
+  assert.match(opening,/assets\/tasks\/shift.jpg/);
+  assert.match(opening,/12 von durchschnittlich 80/);
+  assert.doesNotMatch(opening,/Vier von sieben Befragten/);
+  const followUp=render("firstCase={first:{option:0,reason:'& erste Begründung'}}; firstCasePage()");
+  assert.match(followUp,/Vier von sieben Befragten/);
+  assert.match(followUp,/Würdest du den Bonus weiterhin testen/);
+  const comparison=render("firstCase={first:{option:0,reason:'<erste>'},second:{option:1,reason:'zweite Begründung'},checks:[0]}; firstCasePage()");
+  assert.match(comparison,/&lt;erste&gt;/);
+  assert.match(comparison,/zweite Begründung/);
+  assert.match(comparison,/data-case-check="0" checked/);
+  assert.match(comparison,/Arbeitsprobe herunterladen/);
 });

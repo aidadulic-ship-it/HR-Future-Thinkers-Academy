@@ -78,6 +78,8 @@ const server = createServer(async (req, res) => {
     if (path.startsWith('/api/')) return await action(req, res, path);
     if (req.method === 'GET' && (/^\/assets\/nav\/[a-z-]+\.svg$/.test(path) || /^\/assets\/worlds\/[a-z-]+\.png$/.test(path) || path === '/assets/hero-future.png' || path === '/assets/classic-staircase.png'))
       return reply(res, 200, await readFile(resolve(root, '..', path.slice(1))), path.endsWith('.png') ? 'image/png' : 'image/svg+xml');
+    if (req.method === 'GET' && /^\/assets\/tasks\/(shift|office)\.jpg$/.test(path))
+      return reply(res, 200, await readFile(resolve(root, '..', path.slice(1))), 'image/jpeg');
     const asset = files[path]; if (!asset || req.method !== 'GET') throw Error('not_found');
     return reply(res, 200, await readFile(resolve(root, asset[0]), 'utf8'), asset[1]);
   } catch (error) { const status = error.message === 'not_found' ? 404 : ['unauthorized', 'csrf_required'].includes(error.message) ? 401 :
