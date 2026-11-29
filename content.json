@@ -755,6 +755,21 @@
           "title": "KI-Einsatz in Recruiting und Personalservice prüfen",
           "instructions": "Bearbeite beide vorgegebenen Bereiche. Schreibe für jeden eine Zeile: Bereich → Aufgabe → KI-Werkzeug → mögliche Folge eines Fehlers. Übernimm Aufgabe und Werkzeug aus den Falldaten. Erkläre mit eigenen Worten, wer durch einen Fehler betroffen wäre und was passieren könnte.",
           "executive": "Vergleiche, in welchem Bereich ein Fehler schwerer wiegen würde. Begründe deine Einschätzung."
+        },
+        {
+          "instructions": "Nenne für Recruiting und Personalservice je einen Fehler, den die Beschäftigten erkennen lernen sollen. Erkläre, warum beide Bereiche unterschiedliche Übungen brauchen."
+        },
+        {
+          "instructions": "Formuliere für Recruiting und Personalservice je ein Lernziel. Sage dazu, wer den jeweiligen KI-Entwurf vor Veröffentlichung oder Versand prüft und worauf diese Person achtet."
+        },
+        {
+          "instructions": "Wähle Recruiting oder Personalservice. Beschreibe eine Übung mit erfundenen Daten und sage, was die Teilnehmenden abgeben sollen."
+        },
+        {
+          "instructions": "Nenne einen Fehlanreiz der Pflichtschulung, eine mögliche Zugangsbarriere und eine Arbeitsprobe, mit der du den Lernerfolg prüfen würdest."
+        },
+        {
+          "instructions": "Halte für beide Bereiche fest, wer die Schulung organisiert, wer KI-Entwürfe freigibt und welche Arbeitsprobe ihr nach 30 Tagen prüft."
         }
       ],
       "relatedPromptIds": [
@@ -808,7 +823,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein fiktives Unternehmen mit 220 Beschäftigten besetzt nur 12 % seiner 18 offenen Rollen intern. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Nenne zwei Aufgaben aus der internen Stellenbesetzung, die stocken könnten. Ordne ihnen je einen benötigten Skill zu und sage, welche Daten eine tatsächliche Knappheit zeigen würden."
+        },
+        {
+          "instructions": "Nenne zwei Gründe für wenige interne Besetzungen: fehlende Fähigkeiten und erschwerter Zugang. Gib für jeden Grund an, welche Information ihn stützen würde."
+        },
+        {
+          "instructions": "Vergleiche einen kleinen internen Skill-Test, einen festen Katalog von Fähigkeiten und die externe Suche. Wähle einen Startpunkt und begründe ihn anhand der niedrigen internen Besetzungsquote."
+        },
+        {
+          "instructions": "Plane einen Test für eine der 18 Stellen. Nenne, wie du sie intern bekannt machst, anhand welcher Kriterien du Bewerbungen prüfst und wer entscheidet."
+        },
+        {
+          "instructions": "Nenne eine Gruppe mit möglicherweise schlechterem Zugang zum internen Stellenmarkt, eine andere Erklärung für die niedrige Quote und je eine Information zur Prüfung."
+        },
+        {
+          "instructions": "Nenne drei Ergebnisse für die Auswertung: Zahl interner Bewerbungen, Eignung der Bewerbungen und ein konkretes Ergebnis, bei dem du den Versuch stoppst."
+        }
+      ]
     },
     {
       "id": "SKILL-004",
@@ -843,7 +878,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein fiktives Unternehmen mit 480 Beschäftigten erwartet 65 Pensionierungen bis 2030. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Liste die gesicherten Zahlen des Falls auf. Nenne danach zwei Annahmen, die du für eine Prognose zu Austritten oder zukünftigem Personalbedarf treffen müsstest."
+        },
+        {
+          "instructions": "Skizziere drei Situationen bis 2030: Software übernimmt Aufgaben, Personal fehlt oder das Arbeitsvolumen ändert sich plötzlich. Beschreibe je eine Auswirkung auf den Personalbedarf."
+        },
+        {
+          "instructions": "Skizziere zwei plausible Verläufe für Abgänge und Personalbedarf. Nenne zwei Maßnahmen, die in beiden Verläufen sinnvoll wären."
+        },
+        {
+          "instructions": "Wähle zwei beobachtbare Warnzeichen, etwa längere Besetzungszeiten. Gib je Zeichen an, wer es prüft und wann."
+        },
+        {
+          "instructions": "Formuliere eine Prognose für die Personallücke. Nenne einen früh beobachtbaren Befund, bei dem du sie ändern würdest."
+        },
+        {
+          "instructions": "Schreibe für jedes Szenario eine Zeile mit Auslöser, Auswirkung und Maßnahme. Lege einen Termin zum Überprüfen fest."
+        }
+      ]
     },
     {
       "id": "SKILL-005",
@@ -879,7 +934,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein Anbieter verspricht 60 % Zeitersparnis durch KI-Ranking von Bewerbungen; die Zahl ist fiktiv. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Schreibe, über welchen Einsatz entschieden wird, wo das System im Ablauf beginnt und endet und wer von seinen Ergebnissen betroffen wäre."
+        },
+        {
+          "instructions": "Die behauptete Zeitersparnis von 60 % stammt vom Anbieter. Nenne, welche Zeitmessung und welche Fehlentscheidungen du prüfen lässt. Benenne die Rechtsfrage, die eine zuständige Fachperson klären soll."
+        },
+        {
+          "instructions": "Entscheide zwischen sofortiger Freigabe, begrenztem Test und Verzicht. Begründe deine Wahl. Bei einem Test nenne eine Grenze und eine Bedingung für den Abbruch."
+        },
+        {
+          "instructions": "Beschreibe, wer KI-Vorschläge prüft, an wen sich abgelehnte Personen wenden und bei welchem Vorfall der Test stoppt."
+        },
+        {
+          "instructions": "Nenne je ein Risiko für faire Behandlung und Datenschutz. Ergänze einen möglichen Schaden, den die vorhandenen Kennzahlen nicht erfassen, und sage, wie du ihn erkennen würdest."
+        },
+        {
+          "instructions": "Liste auf, wer für den Test verantwortlich ist und welche Ergebnisse vor einer erneuten Freigabe vorliegen müssen."
+        }
+      ]
     },
     {
       "id": "SKILL-006",
@@ -914,7 +989,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein fiktives Mitarbeitergesprächssystem erzeugt 840 Stunden Aufwand, aber nur 31 % positive Bewertungen. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Formuliere ein beobachtbares Ziel für die Gespräche. Wähle eine vorhandene oder vorgeschlagene Kennzahl und erkläre, was sie über das Ziel aussagt."
+        },
+        {
+          "instructions": "Vergleiche drei Optionen für Mitarbeitergespräche: abschaffen, unverändert lassen oder in einem Team einen kürzeren Ablauf testen. Nenne je einen Vor- und Nachteil."
+        },
+        {
+          "instructions": "Beschreibe einen Test für 90 Tage. Nenne, wer ihn mitmacht, was du vergleichst und wie das Team bei Bedarf zum bisherigen Ablauf zurückkehrt."
+        },
+        {
+          "instructions": "Wähle ein Vergleichsteam oder einen Ausgangswert. Erkläre, wie du Aufwand, Nutzen und mögliche Nachteile erfasst, ohne persönliche Gesprächsinhalte offenzulegen."
+        },
+        {
+          "instructions": "Nenne deine vorläufige Entscheidung und ein messbares Ergebnis oder beobachtbares Ereignis, bei dem du sie revidierst."
+        },
+        {
+          "instructions": "Schreibe einen kurzen Plan: Wer entscheidet nach 90 Tagen, welches Ergebnis gilt als Erfolg und wann kehrt das Team zum alten Ablauf zurück?"
+        }
+      ]
     },
     {
       "id": "SKILL-007",
@@ -949,14 +1044,34 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: In einem fiktiven Betrieb mit 600 Beschäftigten blockieren Führungskräfte interne Mobilität. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Nenne je ein Interesse von Führung, Mitarbeitenden und Finanzbereich. Beschreibe einen Konflikt zwischen diesen Interessen."
+        },
+        {
+          "instructions": "Prüfe drei mögliche Gründe, warum Führungskräfte interne Wechsel blockieren: fehlende Vertretung, ungünstige Zielvorgaben oder Kontrolle über Personalentscheidungen. Nenne je eine Frage zur Prüfung."
+        },
+        {
+          "instructions": "Vergleiche einen formellen Auftrag, eine Informationskampagne und Gespräche zur Interessenklärung. Wähle, womit du beginnst, und nenne den Grund."
+        },
+        {
+          "instructions": "Plane einen Versuch in zwei Bereichen. Beschreibe, wie Stellen bekannt gemacht werden und was passiert, wenn eine Führungskraft einen Wechsel ablehnt."
+        },
+        {
+          "instructions": "Beschreibe, wer durch die Maßnahme schlechteren Zugang haben oder das Unternehmen verlassen könnte. Nenne dazu eine Kennzahl oder eine passende Gesprächsfrage."
+        },
+        {
+          "instructions": "Lege fest, welche beantragten, genehmigten und tatsächlich vollzogenen Wechsel du nach 90 Tagen zählst."
+        }
+      ]
     },
     {
       "id": "SKILL-008",
       "title": "Scenario Planning & Horizon Scanning",
       "worldId": "CW-01",
       "status": "redaktionell rekonstruiert",
-      "scenario": "Eine HR-Leitung muss auf zwei plausible Technologiewechsel reagieren.",
+      "scenario": "Die HR-Leitung eines fiktiven Dienstleistungsunternehmens plant für die nächsten zwei Jahre. Ein möglicher Verlauf ist, dass KI viele Routineanfragen übernimmt. Ein anderer ist, dass sich der KI-Einsatz verzögert und das Anfragevolumen steigt. Konkrete Quellen und Messwerte sind noch zu erheben.",
       "steps": [
         "Sammle drei belastbare Signale mit Datum und Quelle.",
         "Trenne Trend, Hype und lokales Frühzeichen.",
@@ -976,14 +1091,34 @@
       "rubric": "Eine starke Arbeit zu Scenario Planning & Horizon Scanning trennt Fakt und Annahme, begründet eine Alternative, nennt ein Risiko und definiert ein beobachtbares Review.",
       "levels": {
         "foundation": {
-          "task": "Bearbeite den synthetischen Fall unter Anleitung: Eine HR-Leitung muss auf zwei plausible Technologiewechsel reagieren.",
+          "task": "Bearbeite den synthetischen Fall unter Anleitung: Die HR-Leitung eines fiktiven Dienstleistungsunternehmens plant für die nächsten zwei Jahre. Ein möglicher Verlauf ist, dass KI viele Routineanfragen übernimmt. Ein anderer ist, dass sich der KI-Einsatz verzögert und das Anfragevolumen steigt. Konkrete Quellen und Messwerte sind noch zu erheben.",
           "feedback": "Prüfe zunächst die korrekte Problemdefinition und eine nachvollziehbare Quelle für Scenario Planning & Horizon Scanning."
         },
         "executive": {
-          "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Eine HR-Leitung muss auf zwei plausible Technologiewechsel reagieren. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
+          "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Die HR-Leitung eines fiktiven Dienstleistungsunternehmens plant für die nächsten zwei Jahre. Ein möglicher Verlauf ist, dass KI viele Routineanfragen übernimmt. Ein anderer ist, dass sich der KI-Einsatz verzögert und das Anfragevolumen steigt. Konkrete Quellen und Messwerte sind noch zu erheben. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Nenne drei Datenquellen, die du für den Fall heranziehen würdest. Gib je Quelle an, welches Datum und welches Signal du suchst. Kennzeichne Informationen, die dir fehlen."
+        },
+        {
+          "instructions": "Ordne drei Beobachtungen ein: eine Entwicklung über mehrere Jahre, eine öffentlich stark beachtete Einzelmeldung und ein frühes Signal im eigenen Unternehmen. Gib an, welches Material du dafür brauchst."
+        },
+        {
+          "instructions": "Schreibe zwei kurze Zukunftsszenarien. Nenne pro Szenario eine Annahme, eine Folge für HR und ein frühes Signal, an dem du den Verlauf erkennst."
+        },
+        {
+          "instructions": "Nenne eine Maßnahme, die bei beiden Szenarien hilfreich wäre, und erkläre den Nutzen in jedem der beiden Fälle."
+        },
+        {
+          "instructions": "Wähle eine Entwicklung, von der du ausgehst. Beschreibe anschließend, was sich an deiner Empfehlung ändern würde, wenn die Entwicklung in die Gegenrichtung läuft."
+        },
+        {
+          "instructions": "Nenne einen Termin für die nächste Prüfung und ein Ereignis, das eine frühere Prüfung auslöst."
+        }
+      ]
     },
     {
       "id": "SKILL-009",
@@ -1018,7 +1153,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Eine fiktive Lernabteilung erwägt KI für Feedback zu Führungstrainings. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Formuliere ein Lernziel als beobachtbare Handlung. Beschreibe anhand eines Beispiels, woran du in einer Arbeitsprobe erkennst, dass das Ziel erreicht wurde."
+        },
+        {
+          "instructions": "Nenne einen Fehler, den KI-Rückmeldung in der Lernübung verursachen könnte, und beschreibe, wie eine Lehrperson ihn erkennt."
+        },
+        {
+          "instructions": "Entwirf eine Aufgabe in drei Schritten. Beschreibe, was Teilnehmende zuerst selbst tun, wofür sie danach KI nutzen und wie sie deren Ergebnis prüfen."
+        },
+        {
+          "instructions": "Schreibe zwei Kriterien für hilfreiche Rückmeldung. Beschreibe einen Übungsfall mit erfundenen Angaben, an dem du die Kriterien prüfst."
+        },
+        {
+          "instructions": "Nenne eine kleine Anschlussaufgabe innerhalb von 48 Stunden und ein beobachtbares Merkmal, an dem du erkennst, ob das Gelernte angewendet wurde."
+        },
+        {
+          "instructions": "Halte fest, was die Teilnehmenden abgeben, woran du Fortschritt erkennst und wann du die Übung überprüfst."
+        }
+      ]
     },
     {
       "id": "SKILL-010",
@@ -1053,7 +1208,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein People-Analytics-Team will Fluktuation vorhersagen. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Formuliere die anstehende Entscheidung in einem Satz. Liste höchstens drei Datenarten auf, die du dafür brauchst, und nenne je einen Zweck."
+        },
+        {
+          "instructions": "Nenne je eine mögliche Datenlücke und einen Grund, warum die vorhandenen Daten nicht alle Beschäftigten gleich gut abbilden. Gib jeweils an, wie du das prüfst."
+        },
+        {
+          "instructions": "Erkläre, was eine Vorhersage, eine Ursachenprüfung und eine Prozessänderung im Fall jeweils leisten. Wähle den ersten Schritt und begründe ihn."
+        },
+        {
+          "instructions": "Beschreibe einen Test auf Ebene des Schichtteams. Gib an, welche zusammengefassten Daten verwendet werden und wer darauf zugreifen darf."
+        },
+        {
+          "instructions": "Nenne je ein Datenschutz- und Fairnessrisiko für den Fall und je eine konkrete Maßnahme, mit der du das Risiko reduzierst."
+        },
+        {
+          "instructions": "Schreibe einen Befund, eine plausible Erklärung und eine verbleibende Unsicherheit. Kennzeichne fehlende Daten."
+        }
+      ]
     },
     {
       "id": "SKILL-011",
@@ -1087,7 +1262,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Eine Organisation möchte eine Skills-Taxonomie für 90 Rollen erstellen. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Nenne zwei Entscheidungen, die ein gemeinsamer Katalog von Fähigkeiten unterstützen soll. Gib zu jeder an, welche Information der Katalog liefern müsste."
+        },
+        {
+          "instructions": "Wähle eine Rollenfamilie und nenne zwei regelmäßig ausgeübte Aufgaben. Beschreibe, wie du mit Beschäftigten prüfst, ob die Stellenbeschreibung diese Aufgaben abbildet."
+        },
+        {
+          "instructions": "Wähle drei Rollenfamilien. Notiere je Rolle mindestens eine beobachtbare Fähigkeit und ein Beispiel dafür, wie sie nachgewiesen werden kann."
+        },
+        {
+          "instructions": "Frage Beschäftigte und Führungskräfte, ob zwei ausgewählte Fähigkeiten verständlich und eindeutig sind. Gib an, wie du widersprüchliche Rückmeldungen klärst."
+        },
+        {
+          "instructions": "Nenne eine zu breite, missverständliche oder fehlende Kategorie. Zeige anhand einer konkreten Aufgabe, wie du die Kategorie verbessern würdest."
+        },
+        {
+          "instructions": "Notiere Datum, zuständige Rolle und Zeitpunkt der nächsten Überarbeitung des Katalogs."
+        }
+      ]
     },
     {
       "id": "SKILL-012",
@@ -1121,7 +1316,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein fiktiver interner Talentmarkt erhält nur wenige Bewerbungen. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Nenne je einen Befund oder eine benötigte Information dazu, wer interne Angebote sieht, wer sie nutzen kann und wie oft Wechsel stattfinden."
+        },
+        {
+          "instructions": "Prüfe, ob Zustimmung der Führung, Auswahlkriterien oder Bewerbungsfristen den Zugang erschweren. Nenne pro Punkt eine Frage an Beschäftigte."
+        },
+        {
+          "instructions": "Vergleiche automatische Zuordnung, offene Ausschreibung und direkte Ansprache. Wähle einen ersten Ansatz und erkläre, wie er den Zugang zu internen Chancen beeinflusst."
+        },
+        {
+          "instructions": "Plane einen Test in zwei Teams. Gib an, wo Projekte veröffentlicht werden, wer sich bewerben darf und wie die Auswahl erklärt wird."
+        },
+        {
+          "instructions": "Nenne eine Gruppe, die schlechteren Zugang haben könnte, den möglichen Grund und einen Vergleich, mit dem du den Verdacht prüfen würdest."
+        },
+        {
+          "instructions": "Lege fest, wie du passende Bewerbungen, begonnene Projekte und tatsächlich erworbene Fähigkeiten erfasst."
+        }
+      ]
     },
     {
       "id": "SKILL-013",
@@ -1155,7 +1370,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein HR-Team will informelle Zusammenarbeit zwischen Abteilungen sichtbar machen. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Formuliere eine Frage, die sich auf einen Arbeitsablauf oder ein Team bezieht. Nenne eine Kennzahl auf Gruppenebene, die zur Antwort beiträgt."
+        },
+        {
+          "instructions": "Liste höchstens drei notwendige Datenarten auf und erkläre, welche Information jede zur Analyse von Zusammenarbeit beiträgt."
+        },
+        {
+          "instructions": "Nenne für Befragung, Beobachtung und vorhandene Prozessdaten je einen Beitrag zur Klärung. Wähle die Datenquellen, mit denen du beginnen würdest."
+        },
+        {
+          "instructions": "Plane eine freiwillige Teilnahme. Gib an, welche Angaben du weglässt, wer die Antworten sieht und wann sie gelöscht werden."
+        },
+        {
+          "instructions": "Beschreibe, wie jemand trotz zusammengefasster Daten erkennbar werden könnte. Nenne eine mögliche Folge im Arbeitsverhältnis und eine Schutzmaßnahme."
+        },
+        {
+          "instructions": "Formuliere einen Befund auf Abteilungsebene. Beschreibe, welche kleinen Gruppen du zusammenfasst, damit Einzelpersonen geschützt bleiben."
+        }
+      ]
     },
     {
       "id": "SKILL-014",
@@ -1189,7 +1424,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Die Geschäftsführung verlangt einen Business Case für eine HR-Maßnahme. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Schreibe, wer worüber entscheiden muss und wer betroffen ist. Nenne zwei Arten von Kosten oder Folgen, wenn die Entscheidung aufgeschoben wird."
+        },
+        {
+          "instructions": "Nenne einen derzeit messbaren Ausgangswert, die erwartete Wirkung und eine Annahme, die du zuerst prüfen würdest."
+        },
+        {
+          "instructions": "Formuliere drei machbare Optionen, darunter einen kleinen Versuch. Vergleiche sie anhand derselben zwei Kriterien und sprich eine Empfehlung aus."
+        },
+        {
+          "instructions": "Schätze ein günstiges, ein mittleres und ein ungünstiges Ergebnis. Gib Bandbreiten an oder nenne, welche Daten für Zahlen fehlen."
+        },
+        {
+          "instructions": "Nenne einen plausiblen Einwand des Finanzbereichs und einen Einwand der betroffenen Personen. Sage, wie du jeden Einwand überprüfen würdest."
+        },
+        {
+          "instructions": "Schreibe eine Entscheidungsvorlage mit Empfehlung, Aufwand, erwartetem Nutzen und Termin für die Überprüfung."
+        }
+      ]
     },
     {
       "id": "SKILL-015",
@@ -1223,7 +1478,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein fiktives Team nutzt eine neue Feedbackroutine, aber Verhalten ändert sich kaum. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Beschreibe ein Verhalten, das sich ändern soll, so konkret, dass du es beobachten kannst. Nenne eine Methode, um den heutigen Stand zu erfassen."
+        },
+        {
+          "instructions": "Nenne drei mögliche Gründe für die geringe Wirkung der Feedbackroutine: fehlende Unterstützung, hohe Arbeitslast oder eine ungeeignete Messung. Sage, wie du jeden Grund prüfst."
+        },
+        {
+          "instructions": "Beschreibe, wer die Änderung für wie lange testet, was gemessen wird und wie ihr bei Bedarf zum bisherigen Ablauf zurückkehrt."
+        },
+        {
+          "instructions": "Wähle eine Vergleichswoche oder ein Vergleichsteam. Beschreibe, wie du Ergebnisse zusammengefasst erhebst, ohne einzelne Personen zu überwachen."
+        },
+        {
+          "instructions": "Nenne eine unerwünschte Folge und eine Perspektive, die bisher fehlen könnte. Beschreibe, wie du beides untersuchst."
+        },
+        {
+          "instructions": "Entscheide nach 30 Tagen anhand eines messbaren Kriteriums, ob der Versuch fortgesetzt, geändert oder beendet wird. Wenn Daten fehlen, definiere die Regel vorab."
+        }
+      ]
     },
     {
       "id": "SKILL-016",
@@ -1257,7 +1532,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Eine Transformation scheitert trotz positiver Vorstandsbeschlüsse. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Nenne, wer offiziell freigibt und wer den Ablauf in der Praxis beeinflusst. Gib je Person oder Rolle an, worauf sich ihr Einfluss stützt."
+        },
+        {
+          "instructions": "Nenne eine betroffene Gruppe, was sie durch die Veränderung verlieren könnte und welche widersprüchlichen Ziele sie hat."
+        },
+        {
+          "instructions": "Wähle zwei Personen oder Rollen, mit denen du vor einer Kampagne sprichst. Nenne pro Gespräch eine konkrete Frage."
+        },
+        {
+          "instructions": "Plane eine kleine Maßnahme mit einer betroffenen Gruppe. Beschreibe, welchen konkreten Nutzen die Gruppe innerhalb eines Monats beobachten kann."
+        },
+        {
+          "instructions": "Nenne zwei Gruppen, die möglicherweise Nachteile haben. Beschreibe für jede Gruppe einen möglichen Nachteil und wie du ihn feststellen würdest."
+        },
+        {
+          "instructions": "Notiere, welche Zusagen gemacht wurden, wer sie umsetzt und wann ihre Wirkung geprüft wird."
+        }
+      ]
     },
     {
       "id": "SKILL-017",
@@ -1291,7 +1586,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein fiktives Auswahlverfahren bewertet selbstsichere Auftritte besonders hoch. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Wähle zwei Anforderungen, die sich aus realen Aufgaben der Stelle ergeben. Nenne je Anforderung einen Nachweis, der für alle Bewerbenden gleich erhoben werden kann."
+        },
+        {
+          "instructions": "Nenne ein Eindruckskriterium wie selbstsicheres Auftreten und beschreibe, warum es die Bewertung verzerren kann. Ersetze es durch ein beobachtbares Merkmal aus der Tätigkeit."
+        },
+        {
+          "instructions": "Schreibe eine einheitliche Interviewfrage und beschreibe, woran du eine schwache und eine starke Antwort erkennst."
+        },
+        {
+          "instructions": "Beschreibe, wie zwei Personen dieselbe erfundene Arbeitsprobe unabhängig bewerten. Sage, wie du Unterschiede in ihren Bewertungen klärst."
+        },
+        {
+          "instructions": "Nenne eine mögliche Benachteiligung im Auswahlablauf und eine andere Erklärung für einen beobachteten Unterschied. Sage, welche Information beide Erklärungen zu unterscheiden hilft."
+        },
+        {
+          "instructions": "Halte fest, wie die Auswahl begründet wird und an wen sich Bewerbende für eine Überprüfung wenden können."
+        }
+      ]
     },
     {
       "id": "SKILL-018",
@@ -1325,7 +1640,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Zwei Veröffentlichungen kommen zu unterschiedlichen Aussagen über hybride Arbeit. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Formuliere eine beantwortbare Forschungsfrage. Nenne Zielgruppe, Maßnahme, Vergleich, gewünschtes Ergebnis und Zeitraum."
+        },
+        {
+          "instructions": "Vergleiche bei den zwei Veröffentlichungen Zielgruppe, Methode, Veröffentlichungsdatum und Ergebnismaß. Wenn dir die Texte fehlen, formuliere für jede dieser vier Angaben eine konkrete Prüffrage."
+        },
+        {
+          "instructions": "Wähle eine Aussage, die du auf den Fall übertragen würdest. Begründe sie mit Zielgruppe, Maßnahme und Ergebnis. Falls dir der Quellenbeleg fehlt, benenne, was du prüfen würdest."
+        },
+        {
+          "instructions": "Schreibe eine kurze Quellenkarte mit Aussage, stützendem Befund, Gegenbefund und Grenze. Kennzeichne Angaben, die ohne Originaltexte offenbleiben."
+        },
+        {
+          "instructions": "Vergleiche bei beiden Quellen, wen und was sie untersucht haben. Sage, welche Aussage auf den lokalen Fall übertragbar ist und wo du zusätzliche Informationen brauchst."
+        },
+        {
+          "instructions": "Formuliere ein vorläufiges Urteil für die Praxis. Nenne die wichtigste Unsicherheit und den nächsten Schritt zur Klärung."
+        }
+      ]
     },
     {
       "id": "SKILL-019",
@@ -1359,7 +1694,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein Pilot wirkt erfolgreich, aber neue Daten widersprechen der ursprünglichen Empfehlung. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Halte in wenigen Stichpunkten fest, was damals entschieden wurde, welche Informationen vorlagen und welche Annahme die Entscheidung trug."
+        },
+        {
+          "instructions": "Prüfe, wann die neuen Daten entstanden, wie sie erhoben wurden und ob sich die Wirkung erst später zeigen könnte. Kennzeichne Angaben, die im Fall fehlen."
+        },
+        {
+          "instructions": "Nenne eine messbare Bedingung für Änderung oder Abbruch. Ergänze, wann sie überprüft wird und was beim Erreichen passiert."
+        },
+        {
+          "instructions": "Vergleiche Weiterlaufen, Änderung und Abbruch anhand von künftigen Kosten und erwarteter Wirkung. Gib an, welche zusätzliche Information die Wahl ändern würde."
+        },
+        {
+          "instructions": "Erkläre, welche bereits entstandenen Kosten die Entscheidung beeinflussen könnten. Vergleiche danach zukünftige Folgen von Abbruch und Fortsetzung für die Betroffenen."
+        },
+        {
+          "instructions": "Schreibe eine kurze Notiz mit Entscheidung, Grund und zwei Prüfterminen nach 30 und 90 Tagen."
+        }
+      ]
     },
     {
       "id": "SKILL-020",
@@ -1394,7 +1749,27 @@
           "task": "Entscheide als verantwortliche HR-Leitung unter Unsicherheit: Ein HR-Gremium muss zwischen drei Investitionen wählen. Gewichte drei Optionen und formuliere ein umkehrbares Mandat.",
           "feedback": "Prüfe den stärksten Gegenbefund, Folgen für Betroffene und eine verbindliche 90-Tage-Entscheidungsregel."
         }
-      }
+      },
+      "workflow": [
+        {
+          "instructions": "Schreibe einen Satz, in dem steht, wer welche Entscheidung für welche betroffene Gruppe treffen soll."
+        },
+        {
+          "instructions": "Nenne die Zahlen, die du für die Auswahl der Investition brauchst: Kosten, erwartete Wirkung und Umsetzungsdauer. Gib für jede an, wer sie belegen kann."
+        },
+        {
+          "instructions": "Wähle zwei oder drei Kriterien, gib ihre Wichtigkeit an und bewerte mindestens zwei Optionen anhand derselben Kriterien. Nenne die bevorzugte Option."
+        },
+        {
+          "instructions": "Empfiehl eine Option. Nenne einen Vorteil, einen Nachteil und eine Bedingung, unter der eine andere Option besser wäre."
+        },
+        {
+          "instructions": "Formuliere den stärksten Einwand gegen deine Empfehlung. Nenne eine beobachtbare Bedingung, bei der der Einwand eine andere Entscheidung rechtfertigt."
+        },
+        {
+          "instructions": "Schreibe eine kurze Entscheidungsvorlage mit den drei Optionen, den Auswahlkriterien, deiner Empfehlung und dem nächsten Prüftermin."
+        }
+      ]
     }
   ],
   "cases": [
@@ -1586,7 +1961,7 @@
     {
       "id": "CASE-006",
       "title": "Transfer nach Führungstraining",
-      "scenario": "Von 24 Teilnehmenden antworten 18; 14 berichten mehr Feedbackgespräche. Im Vergleichsteam ändern sich gleichzeitig Ziele und Personal.",
+      "scenario": "Von 24 Teilnehmenden eines Führungstrainings antworten 18; 14 berichten von mehr Feedbackgesprächen. Im Vergleichsteam ändern sich gleichzeitig Ziele und Personal. Die Lernabteilung erwägt KI-Rückmeldungen zu Entwürfen für Feedbackgespräche.",
       "metrics": "18/24 Antworten · 14 Selbstberichte",
       "options": [
         "Praxisaufgaben nachschärfen",
@@ -1895,7 +2270,7 @@
     {
       "id": "CASE-018",
       "title": "Widersprüchliche Forschung",
-      "scenario": "Zwei fiktiv ausgewählte Publikationen zu hybrider Arbeit berichten unterschiedliche Wirkungen. Zielgruppen und Messzeiträume unterscheiden sich.",
+      "scenario": "In diesem erfundenen Fall berichtet Studie A nach acht Wochen bessere Konzentration bei erfahrenen Softwareentwickler:innen mit zwei Homeoffice-Tagen pro Woche. Studie B beobachtet über sechs Monate langsamere Einarbeitung neuer Beschäftigter in einem hybriden Kundenservice. Die Geschäftsführung möchte entscheiden, wie neue Mitarbeitende im Kundenservice eingearbeitet werden. Zu Stichprobengröße und Studienmethode fehlen Angaben.",
       "metrics": "2 Studien · unterschiedliche Populationen",
       "options": [
         "Eine Studie bevorzugen",
@@ -1939,12 +2314,12 @@
     {
       "id": "CASE-020",
       "title": "Executive Storytelling",
-      "scenario": "Ein fiktives HR-Gremium muss zwischen drei Investitionen entscheiden. Die Präsentation enthält viele Folien, aber keine klare Entscheidungsbitte.",
+      "scenario": "Ein fiktives HR-Gremium hat 60.000 €. Es kann für 55.000 € Führungskräfte schulen, für 40.000 € eine interne Projektbörse testen oder für 60.000 € Recruiting-Software anschaffen. Das priorisierte Ziel ist, mehr Stellen intern zu besetzen. Belastbare Angaben zur Wirkung fehlen.",
       "metrics": "3 Optionen · 20 Minuten Gremium",
       "options": [
-        "Ein-Seiten-Memo",
-        "Weitere Daten sammeln",
-        "Bestehende Präsentation ergänzen"
+        "Führungskräfte schulen",
+        "Interne Projektbörse testen",
+        "Recruiting-Software anschaffen"
       ],
       "counterpoint": "Eine gute Geschichte ersetzt keine gute Evidenz.",
       "risk": "Überzeugung überdeckt Zielkonflikte.",
@@ -2107,7 +2482,7 @@
       "level": 1,
       "skillId": "SKILL-002",
       "question": "Wähle rollenspezifische Lernziele und menschliche Kontrollpunkte.",
-      "instructions": "Wähle zwei Rollen. Beschreibe je Rolle, was sie nach der Schulung praktisch können soll und bei welchem Schritt ein Mensch das KI-Ergebnis prüft.",
+      "instructions": "Formuliere für Recruiting und Personalservice je ein Lernziel. Sage dazu, wer den jeweiligen KI-Entwurf vor Veröffentlichung oder Versand prüft und worauf diese Person achtet.",
       "hint": "Eine starke Arbeit zu AI Literacy & Human Oversight trennt Fakt und Annahme, begründet eine Alternative, nennt ein Risiko und definiert ein beobachtbares Review."
     },
     {

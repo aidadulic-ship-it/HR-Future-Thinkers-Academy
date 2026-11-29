@@ -25,6 +25,33 @@ test('Fluktuationsaufgabe zeigt Falldaten und einen Arbeitsauftrag für jede Pha
   assert.match(executive,/Zusatzaufgabe für Executive.*Prozentpunkten/);
 });
 
+test('Kompetenz-Workflows zeigen 120 konkrete Aufgaben mit Erläuterung zu fehlenden Angaben',()=>{
+  for(const skill of catalog.skills){
+    assert.equal(skill.workflow.length,6);
+    for(const [phase,step] of skill.workflow.entries()){
+      assert.ok(step.instructions.trim());
+      const page=render(`state.phase=${phase}; workflow(catalog.skills.find(skill=>skill.id==='${skill.id}'))`);
+      assert.match(page,/Falldaten/);
+      assert.match(page,/Deine Aufgabe/);
+      assert.match(page,/Was mache ich, wenn Angaben fehlen/);
+      assert.doesNotMatch(page,/Zusatzaufgabe für Executive:<\/strong> <\/p>/);
+    }
+  }
+  const training=render("workflow(catalog.skills.find(skill=>skill.id==='SKILL-002'))");
+  assert.match(training,/Recruiting und Personalservice/);
+  assert.match(training,/KI-Schreibassistenten/);
+  assert.match(training,/Urlaubsanspruch/);
+  assert.doesNotMatch(training,/Fluktuationsquote/);
+});
+
+test('Jeder Hauptbereich hat eine aufklappbare Orientierung und ein Glossar',()=>{
+  for(const page of ['path','worlds','decisions','knowledge','practice','teaching','account']){
+    const guidance=render(`state.page='${page}'; pageHelp()`);
+    assert.equal((guidance.match(/<details /g)||[]).length,2);
+    assert.match(guidance,/Fachbegriffe nachschlagen/);
+  }
+});
+
 test('Practice Studio öffnet übernommene Prompt-Vorlage und Workshop mit Inhalt',()=>{
   const page=render(`state.page='practice'; state.selected={type:'prompt',id:'PROMPT-01'}; practicePage()`);
   assert.match(page,/Arbeite als kritischer HR-Lerncoach/);

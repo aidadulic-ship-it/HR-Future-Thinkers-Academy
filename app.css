@@ -61,3 +61,15 @@ html[data-theme="classic"] .section-head{margin-top:50px}
 @media(max-width:1120px){html[data-theme="classic"] .hero{grid-template-columns:1fr .65fr}html[data-theme="classic"] h1{font-size:clamp(40px,4.5vw,59px)}}
 @media(max-width:900px){html[data-theme="classic"] .hero{grid-template-columns:1fr}html[data-theme="classic"] .hero-art{width:min(100%,470px);aspect-ratio:1.4;min-height:250px}}
 @media(max-width:760px){html[data-theme="classic"] .shell{display:block}html[data-theme="classic"] .sidebar{position:fixed;z-index:20;top:0;width:258px;height:100vh;transform:translateX(-100%)}html[data-theme="classic"] .sidebar.open{transform:none}html[data-theme="classic"] .topbar{padding:0 18px}html[data-theme="classic"] .workspace main{padding:0 18px 50px}html[data-theme="classic"] .hero{margin:0 -18px;padding:35px 18px}html[data-theme="classic"] .menu{display:block}html[data-theme="classic"] .hero-art{min-height:220px}.top-actions{gap:8px}.theme-switch button{padding:6px 8px}}
+.academy-guidance{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:0 0 22px}
+.academy-help{color:inherit;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 20%,transparent);border-radius:12px;font-size:.9rem}
+.academy-help summary{min-height:44px;padding:11px 14px;line-height:1.4;font-weight:700;cursor:pointer}
+.academy-help summary:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:10px}
+.academy-help-body{max-width:64ch;padding:0 14px 14px;line-height:1.55}
+.academy-help-body p,.academy-help-body dl,.academy-help-body dd{margin:0}
+.academy-help-body dt{font-weight:750;margin-top:10px}
+.academy-help-body dt:first-child{margin-top:0}
+.panel .academy-help{margin-top:12px}
+.panel .notice p:last-child{margin:4px 0 0}
+.steps button{min-height:44px;line-height:1.35}
+@media(max-width:480px){.academy-guidance{display:grid}.academy-help-body{overflow-wrap:anywhere}}
