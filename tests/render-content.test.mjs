@@ -84,11 +84,7 @@ test('Executive-Fall und Skill sind mit übernommenen Inhalten verbunden',()=>{
   assert.match(skill,/data-id="CASE-002"/);
 });
 
-test('Grill-me und Für Lehrende sind direkt von der Startseite erreichbar',()=>{
-  const home=render('pathPage()');
-  assert.match(home,/data-action="show-grills"/);
-  assert.match(home,/Für Lehrende/);
-  assert.match(home,/data-id="teaching"/);
+test('Grill-me ist über das Practice Studio und den Lehrendenbereich erreichbar',()=>{
   const practice=render('practicePage()');
   assert.match(practice,/Grill-me für Lehrende/);
   const teaching=render('teachingPage()');
@@ -99,7 +95,8 @@ test('Grill-me und Für Lehrende sind direkt von der Startseite erreichbar',()=>
 test('Spiel ist direkt sichtbar und öffnet die erste von 60 Fragen',()=>{
   const home=render('pathPage()');
   assert.match(home,/HR Mastermind spielen/);
-  assert.match(home,/06 · SPIEL/);
+  assert.equal((home.match(/data-action=/g)||[]).length,2);
+  assert.doesNotMatch(home,/Gespeicherte Antworten löschen/);
   assert.match(home,/data-action="start-game"/);
   const game=render(`state.page='practice'; state.selected={type:'game'}; practicePage()`);
   assert.match(game,/HR Mastermind/);

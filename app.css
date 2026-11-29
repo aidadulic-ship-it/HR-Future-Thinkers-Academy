@@ -73,3 +73,8 @@ html[data-theme="classic"] .section-head{margin-top:50px}
 .panel .notice p:last-child{margin:4px 0 0}
 .steps button{min-height:44px;line-height:1.35}
 @media(max-width:480px){.academy-guidance{display:grid}.academy-help-body{overflow-wrap:anywhere}}
+.home-hero{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(24px,5vw,64px)}
+.home-hero h1{max-width:14ch;font-size:clamp(36px,4.7vw,68px)}
+.home-hero .lead{max-width:38ch;margin-bottom:0}
+.home-hero+.academy-guidance{margin:16px 0 0}
+@media(max-width:850px){.hero.home-hero{grid-template-columns:minmax(0,1fr)}.home-hero .hero-art{display:none}}
