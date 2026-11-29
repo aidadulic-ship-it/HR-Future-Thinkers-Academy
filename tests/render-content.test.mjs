@@ -12,6 +12,19 @@ function render(expression){
   return runInNewContext(`${script}\nstate.catalog=catalog; ${expression}`,context);
 }
 
+test('Fluktuationsaufgabe zeigt Falldaten und einen Arbeitsauftrag für jede Phase',()=>{
+  for(let phase=0;phase<6;phase++){
+    const page=render(`state.phase=${phase}; workflow(catalog.skills.find(skill=>skill.id==='SKILL-001'))`);
+    assert.match(page,/12 von durchschnittlich 80 Personen/);
+    assert.match(page,/5 von 70/);
+    assert.match(page,/Deine Aufgabe/);
+  }
+  const foundation=render("workflow(catalog.skills[0])");
+  assert.match(foundation,/Rechenhilfe/);
+  const executive=render("state.level='executive'; workflow(catalog.skills[0])");
+  assert.match(executive,/Zusatzaufgabe für Executive.*Prozentpunkten/);
+});
+
 test('Practice Studio öffnet übernommene Prompt-Vorlage und Workshop mit Inhalt',()=>{
   const page=render(`state.page='practice'; state.selected={type:'prompt',id:'PROMPT-01'}; practicePage()`);
   assert.match(page,/Arbeite als kritischer HR-Lerncoach/);

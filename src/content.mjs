@@ -102,6 +102,15 @@ const skillDesigns = [
   ['Ein HR-Gremium muss zwischen drei Investitionen wählen.', ['Definiere Entscheidung und Adressat:innen in einem Satz.', 'Prüfe die tragenden Zahlen und ihre Herkunft.', 'Vergleiche die Optionen anhand gewichteter Kriterien.', 'Erstelle eine klare Empfehlung mit Trade-offs.', 'Prüfe die stärkste Gegenrede und ihre Bedingung.', 'Präsentiere eine Ein-Seiten-Entscheidungsvorlage.'], ['EVD-001']],
 ];
 
+const turnoverWorkflow = [
+  { title: "Entscheidungsfrage und Fluktuation", instructions: "Schreib in einem Satz, worüber die Geschäftsführung entscheiden soll. Berechne danach die Fluktuationsquote für jede der beiden Abteilungen über sechs Monate. Gib beide Rechenwege und Ergebnisse in Prozent an.", executive: "Berechne zusätzlich den Unterschied in Prozentpunkten und erkläre, welche Aussage über die Ursache mit diesem Vergleich offenbleibt." },
+  { title: "Mögliche Gründe für die Abgänge", instructions: "Prüfe vier mögliche Gründe: Vergütung, Führungswechsel, Schichtplanung und Arbeitsmarkt. Nenne für jeden Grund eine Beobachtung oder eine Information, die du prüfen würdest.", executive: "Erkläre zusätzlich, wie die fünf fehlenden Austrittsinterviews das Bild verzerren könnten." },
+  { title: "Ersten Schritt auswählen", instructions: "Wähle einen ersten Schritt: Bonus ausprobieren, besser planbare Schichten testen oder zunächst weitere Daten erheben. Begründe deine Wahl mit einem Befund oder einer offenen Frage aus dem Fall.", executive: "Vergleiche alle drei Optionen nach Aufwand, Aussagekraft und Umkehrbarkeit. Begründe, welches Kriterium du am stärksten gewichtest." },
+  { title: "Einen 30-Tage-Test planen", instructions: "Beschreibe, was das Schichtteam 30 Tage lang testet. Nenne ein vergleichbares Team oder einen Ausgangswert und einen messbaren Hinweis auf eine Verbesserung.", executive: "Lege zusätzlich fest, wer die Daten erhebt und bei welchem Ergebnis du den Test stoppst oder anpasst." },
+  { title: "Empfehlung hinterfragen", instructions: "Nenne deine Empfehlung und den stärksten Einwand dagegen. Beschreibe, welches neue Ergebnis dich dazu bringen würde, anders zu entscheiden.", executive: "Beschreibe zusätzlich, für welche Beschäftigten deine Empfehlung negative Folgen haben könnte und wie du diese erkennen würdest." },
+  { title: "Kurze Empfehlung an die Geschäftsführung", instructions: "Schreibe eine kurze Empfehlung mit Entscheidung, wichtigstem Beleg, größter Unsicherheit, verantwortlicher Person und Termin zur Überprüfung.", executive: "Ergänze eine messbare Regel, nach der die Geschäftsführung spätestens nach 90 Tagen über Fortsetzung, Anpassung oder Abbruch entscheidet." },
+];
+
 const skills = inventory.map((item, index) => {
   const [scenario, steps, evidenceIds] = skillDesigns[index];
   const constructed = index >= 7;
@@ -116,6 +125,7 @@ const skills = inventory.map((item, index) => {
   return {
     id: item.id, title: item.title, worldId: item.world_id, status: constructed ? 'redaktionell rekonstruiert' : 'aus verdichtetem Konzept rekonstruiert',
     scenario, steps, evidenceIds, caseId: caseLinks[index],
+    ...(item.id === 'SKILL-001' ? { workflow: turnoverWorkflow } : {}),
     relatedPromptIds: promptLinks[index].map(slug => inherited.prompts.find(prompt => prompt.slug === slug)?.id).filter(Boolean),
     competencyId: competencies.find(x => x.worldId === item.world_id).id,
     rubric: `Eine starke Arbeit zu ${item.title} trennt Fakt und Annahme, begründet eine Alternative, nennt ein Risiko und definiert ein beobachtbares Review.`,
