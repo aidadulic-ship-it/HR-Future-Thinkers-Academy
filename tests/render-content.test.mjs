@@ -44,8 +44,11 @@ test('Kompetenz-Workflows zeigen 120 konkrete Aufgaben mit Erläuterung zu fehle
   assert.doesNotMatch(training,/Fluktuationsquote/);
 });
 
-test('Jeder Hauptbereich hat eine aufklappbare Orientierung und ein Glossar',()=>{
-  for(const page of ['path','worlds','decisions','knowledge','practice','teaching','account']){
+test('Hauptbereiche bieten Orientierung und die Startseite bleibt ohne Glossar',()=>{
+  const home=render('pathPage()');
+  assert.match(home,/Wie starte ich/);
+  assert.doesNotMatch(home,/Fachbegriffe nachschlagen/);
+  for(const page of ['worlds','decisions','knowledge','practice','teaching','account']){
     const guidance=render(`state.page='${page}'; pageHelp()`);
     assert.equal((guidance.match(/<details /g)||[]).length,2);
     assert.match(guidance,/Fachbegriffe nachschlagen/);
