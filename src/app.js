@@ -139,6 +139,7 @@ const firstCaseChecks = [
   'Ich habe mindestens eine konkrete Zahl aus dem Fall verwendet.',
   'Ich habe beschrieben, was die neuen Angaben zeigen und was offenbleibt.',
   'Ich habe festgelegt, wann oder anhand welcher Daten ich meine Entscheidung überprüfe.',
+  'Ich habe benannt, wem meine Entscheidung hilft und welcher Nachteil dabei entstehen kann.',
 ];
 
 function loadFirstCase(){
@@ -165,6 +166,39 @@ function taskPhoto(shift=false){
     : '<img class="task-photo" src="./assets/tasks/office.jpg" alt="Zwei HR-Fachkräfte besprechen einen Fall am Arbeitsplatz." width="768" height="512" loading="lazy">';
 }
 
+const trainingOptions = [
+  { label:'Schulung jetzt für alle ausweiten', feedback:'14 Rückmeldungen zeigen, dass einige Teilnehmende eine Veränderung wahrnehmen. Für eine flächendeckende Einführung fehlt ein Nachweis, dass die Schulung die Veränderung verursacht hat.' },
+  { label:'Schulung begrenzt weiter testen', feedback:'Ein begrenzter Test passt zur Unsicherheit. Miss vor und nach der Schulung, wie häufig Feedbackgespräche stattfinden. Vergleiche, wenn möglich, mit einem ähnlichen Team ohne Schulung.' },
+  { label:'Schulung ganz einstellen', feedback:'Die Rückmeldungen liefern ein Signal für eine mögliche Verbesserung. Aus den fehlenden Antworten lässt sich weder auf Wirkung noch auf Wirkungslosigkeit schließen. Ein begrenzter Vergleich könnte die Entscheidung klären.' },
+];
+
+function trainingCasePage(){
+  const entry=firstCase.transfer;
+  const revision=firstCase.transferDraft;
+  return `<section class="first-case"><div class="first-case-heading"><div>
+    ${button('← Zurück zum Schichtfall','start-first-case','secondary')}
+    <p class="kicker">Anschlussfall · ca. 3 Minuten</p><h1>Führungsschulung ausweiten?</h1>
+    <p class="lead">Prüfe, wie weit die Rückmeldungen eine Entscheidung tragen.</p>
+    </div>${taskPhoto()}</div>
+    <div class="panel first-case-panel">
+      <h2 id="case-step" tabindex="-1">${entry?'Deine Rückmeldung':'Deine Empfehlung an die Geschäftsführung'}</h2>
+      <p>Von 24 Teilnehmenden haben 18 geantwortet. 14 der 18 berichten, dass sie seit der Schulung häufiger Feedbackgespräche führen. Sechs Personen haben nicht geantwortet. Eine Vergleichsgruppe und unabhängige Beobachtungen fehlen.</p>
+      ${entry?`<h3>${esc(trainingOptions[entry.option].label)}</h3><p>${esc(entry.reason)}</p>
+      <div class="notice"><h3>Was deine Wahl berücksichtigt</h3><p>${esc(trainingOptions[entry.option].feedback)}</p></div>
+      <h3>Das kannst du jetzt auf andere Fälle übertragen</h3><p>Prüfe, wer geantwortet hat, welche Erklärung offenbleibt und welcher nächste Test die Entscheidung verbessern würde.</p>
+      <div class="actions">${button('Begründung überarbeiten','training-case-revise')}${button('Zu den Kompetenzwelten','go-worlds','secondary')}${button('Arbeitsprobe herunterladen','first-case-download','secondary')}</div>`:
+      `<p>Wähle eine Option. Schreibe in zwei Sätzen, was die Zahlen über die Wirkung sagen und welche Information deine Empfehlung ändern könnte.</p>
+      <form id="training-case-form"><fieldset class="first-case-options"><legend>Was empfiehlst du?</legend>
+      ${trainingOptions.map(({label},i)=>`<label><input type="radio" name="case-option" value="${i}" ${revision?.option===i?'checked':''} required> ${esc(label)}</label>`).join('')}
+      </fieldset><div class="field"><label for="case-reason">Deine Begründung</label><textarea id="case-reason" name="case-reason" maxlength="3000" required>${esc(revision?.reason||'')}</textarea></div>
+      <div class="actions"><button class="primary" type="submit">Rückmeldung anzeigen</button></div></form>`}
+    </div></section>`;
+}
+
+function stakeholderPanel(){
+  return '<section class="first-case-stakeholders"><h3>Drei Perspektiven aus dem Betrieb</h3><dl><dt>Beschäftigte</dt><dd>Kurzfristige Änderungen machen es schwer, die Kinderbetreuung zu organisieren.</dd><dt>Betriebsleitung</dt><dd>Bei Auftragsspitzen müssen Schichten kurzfristig nachbesetzt werden können.</dd><dt>Kundenservice</dt><dd>Fehlen Beschäftigte in der Schicht, geraten zugesagte Liefertermine in Gefahr.</dd></dl><p><strong>Dein Auftrag:</strong> Erkläre, wem deine Empfehlung hilft, welchen Nachteil sie haben kann und was nach 30 Tagen gemessen werden soll. Die Betriebsleitung setzt den Test um. HR wertet ihn aus. Gemeinsam entscheiden sie über die Fortsetzung.</p><p><strong>Mögliche Messgrößen:</strong> kurzfristige Dienstplanänderungen und verspätete Lieferungen.</p>'+help('Was sagen sieben Interviews aus?','<p>Die sieben Antworten zeigen, welche Gründe diese Personen nannten. Weshalb die fünf übrigen Personen gingen, bleibt offen. Die Interviews belegen auch nicht, dass eine Änderung der Schichtplanung die Fluktuation senken würde.</p>')+'</section>';
+}
+
 function firstCasePage(){
   const phase=firstCase.second?3:firstCase.first?2:1;
   const first=firstCase.first;
@@ -173,17 +207,17 @@ function firstCasePage(){
     ? '<p>'+ (first.option===second.option?'Du bist bei deiner ersten Entscheidung geblieben.':'Du hast deine Entscheidung geändert.') +'</p><div class="first-case-comparison">'+[[first,'Erste Entscheidung'],[second,'Entscheidung nach dem neuen Befund']].map(([entry,title])=>'<article><h3>'+title+'</h3><strong>'+esc(firstCaseOptions[entry.option].label)+'</strong><p>'+esc(entry.reason)+'</p></article>').join('')+'</div>'
       + '<h3>Prüfe deine Begründung</h3><fieldset class="first-case-checks"><legend>Markiere, was du schon berücksichtigt hast.</legend>'+firstCaseChecks.map((label,i)=>'<label><input type="checkbox" data-case-check="'+i+'" '+(firstCase.checks?.includes(i)?'checked':'')+'> '+esc(label)+'</label>').join('')+'</fieldset>'
       + '<details class="academy-help"><summary>Beispiel einer begründeten Empfehlung ansehen</summary><div class="academy-help-body"><p>Ich teste in einem Schichtteam, ob frühere Dienstpläne die Planbarkeit verbessern. Im betroffenen Team gingen 15 % der Beschäftigten, im Vergleichsteam rund 7,1 %. Vier von sieben Befragten nannten kurzfristige Änderungen. Die Interviews zeigen, welches Problem ich zuerst prüfen würde. Die Gründe der fünf übrigen Personen sind offen. Nach 30 Tagen vergleiche ich kurzfristige Änderungen und die Rückmeldungen zur Planbarkeit mit dem Ausgangswert.</p></div></details>'
-      + '<div class="actions">'+button('Arbeitsprobe herunterladen','first-case-download')+button('Zweite Entscheidung bearbeiten','first-case-revise','secondary')+'</div>'
+      + '<div class="actions">'+button(firstCase.transfer?'Rückmeldung zum Anschlussfall öffnen':'Teste dein Urteil in einem neuen Fall','start-training-case')+button('Arbeitsprobe herunterladen','first-case-download','secondary')+button('Zweite Entscheidung bearbeiten','first-case-revise','secondary')+'</div>'
     : (first?'<p><strong>Deine erste Entscheidung:</strong> '+esc(firstCaseOptions[first.option].label)+'. '+esc(firstCaseOptions[first.option].followUp)+'</p>':'<p>Welche Maßnahme empfiehlst du der Geschäftsführung als ersten Schritt? Wähle eine Option und begründe sie mit den Falldaten.</p>')
       + '<form id="first-case-form"><fieldset class="first-case-options"><legend>Deine Entscheidung</legend>'
       + firstCaseOptions.map(({label},i)=>'<label><input type="radio" name="case-option" value="'+i+'" '+(firstCase.revision?.option===i?'checked':'')+' required> '+esc(label)+'</label>').join('')
-      + '</fieldset><div class="field"><label for="case-reason">'+(first?'Begründung mit dem neuen Befund und nächstem Prüfschritt':'Begründung in zwei bis vier Sätzen')+'</label><textarea id="case-reason" name="case-reason" maxlength="3000" required>'+esc(firstCase.revision?.reason||'')+'</textarea></div>'
+      + '</fieldset><div class="field"><label for="case-reason">'+(first?'Begründung mit neuem Befund, Zielkonflikt und 30-Tage-Prüfung':'Begründung in zwei bis vier Sätzen')+'</label><textarea id="case-reason" name="case-reason" maxlength="3000" required>'+esc(firstCase.revision?.reason||'')+'</textarea></div>'
       + '<div class="actions"><button class="primary" type="submit">'+(first?'Beide Entscheidungen vergleichen':'Entscheidung festhalten und neuen Befund öffnen')+'</button></div></form>';
   const evidence=first?'<div class="notice first-case-evidence"><h3>Neuer Befund aus Austrittsgesprächen</h3><p>Vier von sieben Befragten nannten kurzfristige Schichtänderungen. Eine Person nannte die Vergütung. Zwei nannten andere Gründe. Fünf der zwölf Personen wurden nicht befragt.</p></div>':'';
-  return '<section class="first-case"><div class="first-case-heading"><div><button class="secondary" data-action="nav" data-id="path">← Startseite</button><p class="kicker">Interaktiver Übungsfall · ca. 5 Minuten</p><h1>Bonus gegen Fluktuation?</h1><p class="lead">Du leitest HR. Die Geschäftsführung will wissen, wie sie auf die Abgänge im Schichtteam reagieren soll.</p><p class="mini">Deine Entscheidungen bleiben in diesem Browser.</p></div>'+taskPhoto(true)+'</div>'
+  return '<section class="first-case"><div class="first-case-heading"><div><button class="secondary" data-action="nav" data-id="path">← Startseite</button><p class="kicker">Interaktiver Übungsfall · ca. 7 Minuten</p><h1>Bonus gegen Fluktuation?</h1><p class="lead">Du leitest HR. Die Geschäftsführung will wissen, wie sie auf die Abgänge im Schichtteam reagieren soll.</p><p class="mini">Deine Entscheidungen bleiben in diesem Browser.</p></div>'+taskPhoto(true)+'</div>'
     + '<ol class="first-case-progress" aria-label="Fortschritt">'+['Entscheiden','Neuen Befund prüfen','Urteil vergleichen'].map((label,i)=>'<li '+(i+1===phase?'aria-current="step"':'')+'>'+(i+1)+'. '+label+'</li>').join('')+'</ol>'
     + '<div class="panel first-case-panel"><h2 tabindex="-1" id="case-step">'+['Erste Entscheidung treffen','Empfehlung überprüfen','Dein Urteil im Vergleich'][phase-1]+'</h2><p><strong>Ausgangslage:</strong> In sechs Monaten verließen 12 von durchschnittlich 80 Beschäftigten das Schichtteam. Im Vergleichsteam gingen 5 von 70. Schichtpläne und Teamleitung änderten sich gleichzeitig.</p>'
-    + evidence+view+'</div></section>';
+    + evidence+(phase===2?stakeholderPanel():"")+view+'</div></section>';
 }
 
 function updateCaseStep(){
@@ -194,6 +228,7 @@ function updateCaseStep(){
 
 
 function pathPage(){
+  if(state.selected?.type==="training-case")return trainingCasePage();
   if(state.selected?.type==="first-case")return firstCasePage();
   return `<section class="hero home-hero">
     <div>
@@ -233,20 +268,22 @@ const download=(name,obj)=>{const blob=new Blob([JSON.stringify(obj,null,2)],{ty
 const downloadText=(name,value)=>{const blob=new Blob([value],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 document.addEventListener('submit',ev=>{
-  if(ev.target.id!=='first-case-form')return;
+  const isTraining=ev.target.id==='training-case-form';
+  if(!isTraining&&ev.target.id!=='first-case-form')return;
   ev.preventDefault();
   const data=new FormData(ev.target);
   const selected=data.get('case-option');
   const option=Number(selected);
   const reason=String(data.get('case-reason')||'').trim();
-  if(selected===null||!Number.isInteger(option)||!firstCaseOptions[option])return;
+  if(selected===null||!Number.isInteger(option)||!(isTraining?trainingOptions:firstCaseOptions)[option])return;
   if(!reason){
     toast('Schreibe eine kurze Begründung.');
     $('#case-reason')?.focus();
     return;
   }
   const entry={option,reason};
-  if(firstCase.first)firstCase.second=entry;
+  if(isTraining){firstCase.transfer=entry;delete firstCase.transferDraft;}
+  else if(firstCase.first)firstCase.second=entry;
   else firstCase.first=entry;
   delete firstCase.revision;
   saveFirstCase();
@@ -265,6 +302,8 @@ document.addEventListener('change',ev=>{
 document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;try{
  if(a==='nav'){state.page=id;state.selected=null;$('.sidebar').classList.remove('open');render()}
  else if(a==='start-first-case'){firstCase??=loadFirstCase();state.page='path';state.selected={type:'first-case'};updateCaseStep()}
+ else if(a==='start-training-case'&&firstCase?.second){state.selected={type:'training-case'};updateCaseStep()}
+ else if(a==='training-case-revise'&&firstCase?.transfer){firstCase.transferDraft=firstCase.transfer;delete firstCase.transfer;saveFirstCase();updateCaseStep()}
  else if(a==='first-case-revise'&&firstCase?.second){firstCase.revision=firstCase.second;delete firstCase.second;firstCase.checks=[];saveFirstCase();updateCaseStep()}
  else if(a==='first-case-download'&&firstCase?.second){
   const {first,second,checks=[]}=firstCase;
@@ -273,7 +312,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
    'Neuer Befund: Vier von sieben Befragten nannten kurzfristige Schichtänderungen. Eine Person nannte Vergütung, zwei andere Gründe. Fünf Personen wurden nicht befragt.',
    'Zweite Entscheidung: '+firstCaseOptions[second.option].label,second.reason,
    'Selbstcheck:',...firstCaseChecks.map((label,i)=>(checks.includes(i)?'[x] ':'[ ] ')+label)].join('\n\n');
-  downloadText('HR-Entscheidung-Schichtteam.txt',text);
+  const transfer=firstCase.transfer;
+  downloadText('HR-Entscheidung-Schichtteam.txt',transfer?text+'\n\nAnschlussfall Führungsschulung: '+trainingOptions[transfer.option].label+'\n'+transfer.reason:text);
  }
  else if(a==='go-worlds'){state.page='worlds';state.selected=null;render()}
  else if(a==='show-skills'){state.page='worlds';state.selected={type:'skills-overview'};render()}

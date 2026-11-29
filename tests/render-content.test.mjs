@@ -124,9 +124,23 @@ test('Leitfall zeigt den neuen Befund erst nach der ersten Entscheidung und verg
   const followUp=render("firstCase={first:{option:0,reason:'& erste Begründung'}}; firstCasePage()");
   assert.match(followUp,/Vier von sieben Befragten/);
   assert.match(followUp,/Würdest du den Bonus weiterhin testen/);
+  assert.match(followUp,/Drei Perspektiven aus dem Betrieb/);
+  assert.match(followUp,/Was sagen sieben Interviews aus/);
   const comparison=render("firstCase={first:{option:0,reason:'<erste>'},second:{option:1,reason:'zweite Begründung'},checks:[0]}; firstCasePage()");
   assert.match(comparison,/&lt;erste&gt;/);
   assert.match(comparison,/zweite Begründung/);
   assert.match(comparison,/data-case-check="0" checked/);
   assert.match(comparison,/Arbeitsprobe herunterladen/);
+  assert.match(comparison,/Teste dein Urteil in einem neuen Fall/);
+});
+
+test('Anschlussfall gibt je nach Empfehlung eine eigene Rückmeldung',()=>{
+  const entry=render('firstCase={}; trainingCasePage()');
+  assert.match(entry,/14 der 18/);
+  assert.match(entry,/Rückmeldung anzeigen/);
+  for(const [option,expected] of ['flächendeckende Einführung','ähnlichen Team','Wirkungslosigkeit'].entries()){
+    const feedback=render(`firstCase={transfer:{option:${option},reason:'Meine Begründung'}}; trainingCasePage()`);
+    assert.ok(feedback.includes(expected));
+    assert.match(feedback,/Begründung überarbeiten/);
+  }
 });
