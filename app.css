@@ -73,11 +73,20 @@ html[data-theme="classic"] .section-head{margin-top:50px}
 .panel .notice p:last-child{margin:4px 0 0}
 .steps button{min-height:44px;line-height:1.35}
 @media(max-width:480px){.academy-guidance{display:grid}.academy-help-body{overflow-wrap:anywhere}}
-.home-hero{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(24px,5vw,64px)}
-.home-hero h1{max-width:14ch;font-size:clamp(36px,4.7vw,68px)}
-.home-hero .lead{max-width:38ch;margin-bottom:0}
-.home-hero+.academy-guidance{margin:16px 0 0}
-@media(max-width:850px){.hero.home-hero{grid-template-columns:minmax(0,1fr)}.home-hero .hero-art{display:none}}
+.case-opening{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);align-items:end;gap:clamp(20px,4vw,52px);min-height:540px;padding:clamp(22px,4vw,54px);border-radius:26px;overflow:hidden;background:#0b1931;color:#fff}
+.opening-photo,.case-opening::before{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.opening-photo{object-fit:cover;object-position:center 43%;z-index:-2}
+.case-opening::before{content:"";background:linear-gradient(90deg,#081426f7 0%,#09162ae0 44%,#0b19316b 100%)}
+.opening-scene h1{max-width:16ch;margin:12px 0 18px;font-size:clamp(35px,4.25vw,68px);line-height:1.06;color:#fff}
+.opening-scene p{max-width:42ch;color:#e5edf7;margin-bottom:0}
+.opening-scene .opening-time{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f9bfdc}
+.opening-action{min-width:0;padding:clamp(16px,2vw,26px);border-radius:18px;background:#fff;color:#12295a;box-shadow:0 16px 45px #07122245}
+.opening-action h2{margin-bottom:12px;font-size:clamp(21px,2.2vw,28px);color:#12295a}
+.opening-action #opening-error:empty{display:none}
+.opening-action #opening-error{margin:10px 0 0;color:#a01655}
+.opening-navigation{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-top:16px}
+.opening-navigation .academy-guidance{margin:0}
+@media(max-width:1000px){.case-opening{grid-template-columns:1fr;min-height:0}.case-opening::before{background:linear-gradient(180deg,#081426ac,#081426f7 65%)}.opening-action{max-width:520px}.opening-photo{object-position:60% top}}
 .task-photo{display:block;width:min(100%,720px);height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:18px;margin:18px 0 24px}
 .first-case-heading{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center}
 .first-case-heading .task-photo{margin:0;max-height:300px}

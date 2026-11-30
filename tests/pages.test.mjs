@@ -16,8 +16,8 @@ test('GitHub-Pages-Einstieg benutzt relative Assets und vollständigen statische
   assert.match(script,/localStorage\.setItem/);
   assert.match(script,/\.\/assets\/worlds\/\$\{esc\(icon\)\}\.png/);
   assert.match(script,/\.\/assets\/nav\/\$\{icon\}\.svg/);
-  assert.match(script,/\.\/assets\/hero-future\.png/);
-  assert.match(script,/class="hero home-hero"/);
+  assert.match(script,/\.\/assets\/tasks\/shift\.jpg/);
+  assert.match(script,/class="case-opening"/);
   assert.match(css,/\.hero-art-title\{/);
   assert.match(script,/SKILL-001/);
   assert.match(script,/CASE-001/);

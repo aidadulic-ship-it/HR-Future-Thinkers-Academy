@@ -97,9 +97,13 @@ test('Grill-me ist über das Practice Studio und den Lehrendenbereich erreichbar
 
 test('Startseite führt direkt zum interaktiven Fall und das Spiel öffnet die erste von 60 Fragen',()=>{
   const home=render('pathPage()');
-  assert.match(home,/Triff deine erste HR-Entscheidung/);
-  assert.match(home,/data-action="start-first-case"/);
-  assert.equal((home.match(/data-action=/g)||[]).length,2);
+  assert.match(home,/Wen fragst du vor der Sitzung/);
+  assert.match(home,/id="first-case-contacts"/);
+  assert.match(home,/data-action="go-worlds"/);
+  assert.doesNotMatch(home,/24\.000/);
+  const resume=render('firstCase={contacts:[0,1]}; pathPage()');
+  assert.match(resume,/Simulation fortsetzen/);
+  assert.doesNotMatch(resume,/id="first-case-contacts"/);
   assert.doesNotMatch(home,/Gespeicherte Antworten löschen/);
   assert.match(render('practicePage()'),/data-action="start-game"/);
   const game=render(`state.page='practice'; state.selected={type:'game'}; practicePage()`);

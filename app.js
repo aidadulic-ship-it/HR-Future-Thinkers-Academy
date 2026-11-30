@@ -220,8 +220,8 @@ const caseOutcomes = [
 ];
 const caseDialogue = contact => '<article><h3>'+esc(contact.role)+'</h3><p>'+esc(contact.note)+'</p></article>';
 
-function chooseCaseContacts(){
-  return '<p>Du hast vor der Sitzung Zeit für zwei Gespräche. Wähle, wessen Informationen du für deine Empfehlung nutzen möchtest.</p><form id="first-case-contacts"><fieldset class="first-case-options"><legend>Wähle genau zwei Personen</legend>'+caseContacts.map((contact,i)=>'<label><input type="checkbox" name="case-contact" value="'+i+'"><span><strong>'+esc(contact.role)+'</strong><br>'+esc(contact.topic)+'</span></label>').join('')+'</fieldset><div class="actions"><button type="submit" class="primary">Gespräche öffnen</button></div></form>';
+function chooseCaseContacts(intro=true){
+  return (intro?'<p>Du hast vor der Sitzung Zeit für zwei Gespräche. Wähle, wessen Informationen du für deine Empfehlung nutzen möchtest.</p>':'')+'<form id="first-case-contacts"><fieldset class="first-case-options"><legend>Wähle genau zwei Personen</legend>'+caseContacts.map((contact,i)=>'<label><input type="checkbox" name="case-contact" value="'+i+'"><span><strong>'+esc(contact.role)+'</strong><br>'+esc(contact.topic)+'</span></label>').join('')+'</fieldset><div class="actions"><button type="submit" class="primary">Gespräche öffnen</button></div></form>';
 }
 
 function caseConsequences(first, contacts){
@@ -265,18 +265,21 @@ function updateCaseStep(){
 function pathPage(){
   if(state.selected?.type==="training-case")return trainingCasePage();
   if(state.selected?.type==="first-case")return firstCasePage();
-  return `<section class="hero home-hero">
-    <div>
-      <h1>HR Future Thinkers Academy</h1>
-      <p class="lead">Übe, wie du HR-Entscheidungen anhand konkreter Fälle begründest.</p>
-      <div class="actions">
-        ${button((firstCase?.first||loadFirstCase().first||loadFirstCase().contacts)?'Deinen Übungsfall öffnen':'Triff deine erste HR-Entscheidung','start-first-case')}
-        ${button('Kompetenzwelten entdecken','go-worlds','secondary')}
-      </div>
+  const progress=firstCase??loadFirstCase();
+  const resume=Boolean(progress.first||progress.contacts);
+  return `<section class="case-opening" aria-labelledby="opening-title">
+    <img class="opening-photo" src="./assets/tasks/shift.jpg" alt="" width="960" height="640" fetchpriority="high">
+    <div class="opening-scene">
+      <p class="opening-time">Montag, 08:40 Uhr <span>·</span> Fiktive HR-Simulation</p>
+      <h1 id="opening-title">Die Geschäftsleitung will heute einen Bonus freigeben.</h1>
+      <p>In 20 Minuten beginnt die Sitzung. Du leitest HR und hast Zeit für zwei Gespräche, bevor du deine Empfehlung abgibst.</p>
     </div>
-    <div class="hero-art" aria-hidden="true"><img src="./assets/hero-future.png" alt="" width="520" height="347"></div>
-  </section>${pageHelp()}`;
+    <div class="opening-action">
+      ${resume?`<h2>Dein Schichtfall</h2><p>Deine bisherige Arbeit ist in diesem Browser gespeichert.</p>${button('Simulation fortsetzen','start-first-case')}`:`<h2>Wen fragst du vor der Sitzung?</h2>${chooseCaseContacts(false)}<p id="opening-error" role="status"></p>`}
+    </div>
+  </section><div class="opening-navigation">${button('Kompetenzwelten entdecken','go-worlds','secondary')}${pageHelp()}</div>`;
 }
+
 function worldsPage(){const c=state.catalog;if(state.selected?.type==='skills-overview')return `<span class="kicker">20 SKILL-WORKFLOWS</span><h1>Alle Skills</h1><p class="lead">Wähle einen Workflow und bearbeite sechs konkrete Arbeitsschritte.</p><div class="actions">${button('← Alle Welten','back-worlds','secondary')}</div><div class="grid">${c.skills.map(x=>card(x.id,x.title,x.scenario,'open-skill',x.id)).join('')}</div>`;if(state.selected?.type==='world'){const w=c.worlds.find(x=>x.id===state.selected.id), ss=c.skills.filter(x=>x.worldId===w.id);return `<span class="kicker">KOMPETENZWELT ${esc(w.id)}</span><h1>${esc(w.title)}</h1><p class="lead">${esc(w.description)}</p><img class="world-detail-art" src="./assets/worlds/${esc(w.visual)}.png" alt="Illustration zur Kompetenzwelt ${esc(w.title)}" width="540" height="320"><div class="actions">${button('← Alle Welten','back-worlds','secondary')}</div><div class="section-head"><h2>Skill-Workflows</h2></div><div class="grid">${ss.map(x=>card(x.id,x.title,x.scenario,'open-skill',x.id)).join('')}</div><div class="section-head"><h2>Kompetenzraster</h2></div><div class="grid two">${c.competencies.filter(x=>x.worldId===w.id).map(x=>card(x.id,x.title,x.indicator,'open-competency',x.id)).join('')}</div>`}if(state.selected?.type==='skill'){const s=c.skills.find(x=>x.id===state.selected.id);return workflow(s)}if(state.selected?.type==='competency'){const x=c.competencies.find(x=>x.id===state.selected.id);return `<span class="kicker">KOMPETENZRASTER · ${esc(x.id)}</span><h1>${esc(x.title)}</h1><p class="lead">Beobachtbarer Indikator: ${esc(x.indicator)}</p><div class="actions">${button('← Zurück','back-worlds','secondary')}</div><div class="grid">${x.levels.map((t,i)=>card('LEVEL '+(i+1),'Entwicklungsstufe '+(i+1),t)).join('')}</div>`}return `<span class="kicker">SIX WORLDS · ONE FUTURE</span><h1>Competency Worlds</h1><p class="lead">Wähle eine Welt. Jede führt von einer konkreten Frage zu einer überprüfbaren Arbeitsprobe.</p><div class="grid">${c.worlds.map(w=>card(w.id,w.title,w.description,'open-world',w.id,w.visual)).join('')}</div>`}
 function workflow(s){const p=state.phase, step=s.workflow?.[p], caseItem=step&&!["SKILL-006","SKILL-008"].includes(s.id)?state.catalog.cases.find(item=>item.id===s.caseId):null;return `<span class="kicker">${esc(s.id)} · ${esc(s.status)}</span><h1>${esc(s.title)}</h1><p class="lead">${esc(s.scenario)}</p>${taskPhoto(s.caseId==="CASE-002")}<div class="actions">${button('← Kompetenzwelt','back-worlds','secondary')}<select class="filter" id="level" aria-label="Niveau"><option value="foundation" ${state.level==='foundation'?'selected':''}>Foundation</option><option value="executive" ${state.level==='executive'?'selected':''}>Executive</option></select></div><div class="steps">${cSteps(s).map((x,i)=>`<button data-action="phase" data-id="${i}" class="${p===i?'active':''} ${saved('skill',s.id,i)?'done':''}">${i+1}. ${esc(phaseLabels[x] || x)}</button>`).join('')}</div><div class="panel"><span class="tag">${esc(phaseLabels[cSteps(s)[p]] || cSteps(s)[p])} · SCHRITT ${p+1}/6</span><h2>${esc(step ? step.title || "Deine Aufgabe" : s.steps[p])}</h2>${step? `<div class="notice"><strong>Falldaten</strong><p>${esc(caseItem?.originalCase?.fields['Synthetische Ausgangsdaten'] || caseItem?.scenario || s.scenario)}</p></div>${step.title?'<h3>Deine Aufgabe</h3>':''}<p>${esc(step.instructions)}</p>${s.id==='SKILL-001'&&p===0&&state.level==='foundation'?'<p><strong>Rechenhilfe:</strong> Fluktuationsquote = Abgänge im Zeitraum ÷ durchschnittliche Beschäftigtenzahl im selben Zeitraum × 100.</p>':''}${state.level==='executive'&&step.executive?`<p><strong>Zusatzaufgabe für Executive:</strong> ${esc(step.executive)}</p>`:''}`:`<p>${esc(s.levels[state.level].task)}</p>`}<div class="field"><label for="answer">Deine Antwort</label><textarea id="answer" placeholder="${step?"Schreibe deine Antwort hier …":"Notiere Entscheidung, Begründung und offene Fragen …"}"></textarea></div>${answerHelp}<div class="actions">${button('Arbeitsschritt speichern','save-skill')}${button('Hinweise zur Antwort anzeigen','reveal','secondary')}</div><div id="feedback" hidden class="notice" style="margin-top:18px">${esc(s.levels[state.level].feedback)} ${esc(s.rubric)}</div></div><div class="panel"><h3>Passende Prompt-Vorlagen und Fall</h3><p>Diese Vorlagen stammen aus dem früheren Academy-Stand. Sie sind mit diesem Skill verknüpft und in der Prompt Library einmalig gespeichert.</p><div class="actions">${s.relatedPromptIds.map(id=>{const p=state.catalog.prompts.find(x=>x.id===id);return button('/'+p.slug,'open-prompt','secondary',`data-id="${esc(id)}"`)}).join('')}${button('Verknüpften Übungsfall öffnen →','open-case','secondary',`data-id="${esc(s.caseId)}"`)}</div></div><div class="panel"><h3>Evidenz und Grenzen</h3>${s.evidenceIds.map(id=>sourceLine(id)).join('')}</div>`}
 const cSteps=s=>state.catalog.phases;
@@ -307,10 +310,15 @@ document.addEventListener('submit',ev=>{
     ev.preventDefault();
     const choices=new FormData(ev.target).getAll('case-contact').map(Number);
     if(choices.length!==2||new Set(choices).size!==2||choices.some(i=>!caseContacts[i])){
-      toast('Wähle genau zwei Personen.');
+      const error=$('#opening-error');
+      if(error)error.textContent='Wähle genau zwei Personen.';
+      else toast('Wähle genau zwei Personen.');
       return;
     }
+    firstCase??=loadFirstCase();
     firstCase.contacts=choices;
+    state.page='path';
+    state.selected={type:'first-case'};
     saveFirstCase();
     updateCaseStep();
     return;
