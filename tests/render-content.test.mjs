@@ -140,11 +140,13 @@ test('Leitfall zeigt den neuen Befund erst nach der ersten Entscheidung und verg
   assert.match(comparison,/Arbeitsprobe herunterladen/);
   assert.match(comparison,/Teste dein Urteil in einem neuen Fall/);
   assert.match(comparison,/Welcher Befund hat dein Urteil verändert oder bestärkt/);
+  assert.match(comparison,/Eine Zahl kippt den Fall/);
 });
 
 test('Im Schichtfall bestimmt die Gesprächsauswahl, was vor der Entscheidung sichtbar ist',()=>{
   const questions=render('firstCase={contacts:[0,1]}; firstCasePage()');
   assert.match(questions,/Was vermutest du vor den Gesprächen/);
+  assert.match(questions,/Mini-ABC/);
   assert.match(questions,/Was müsste passieren/);
   assert.doesNotMatch(questions,/eingearbeiteten Springer/);
   const briefing=render("firstCase={contacts:[0,1],questions:{0:0,1:0},hypothesis:'Planbarkeit'}; firstCasePage()");
@@ -152,9 +154,12 @@ test('Im Schichtfall bestimmt die Gesprächsauswahl, was vor der Entscheidung si
   assert.match(briefing,/20 Dienste/);
   assert.doesNotMatch(briefing,/24\.000/);
   assert.doesNotMatch(briefing,/eingearbeiteten Springer/);
+  assert.match(briefing,/Was bleibt nach den Gesprächen offen/);
+  assert.match(briefing,/Was wird sich zuerst ändern/);
   const review=render("firstCase={contacts:[0,1],questions:{0:0,1:0},hypothesis:'Planbarkeit',first:{option:0,reason:'Entwurf'}}; firstCasePage()");
   assert.match(review,/Deine Vermutung vor den Gesprächen/);
   assert.match(review,/eingearbeiteten Springer/);
+  assert.match(review,/id="interview-quiz"/);
   for(const [option,expected] of ['Bonus wurde vier Wochen','sanken von 20 auf elf','lagen bei 19'].entries()){
     const next=render(`firstCase={contacts:[0,1],first:{option:${option},reason:'Entwurf'}}; firstCasePage()`);
     assert.ok(next.includes(expected));

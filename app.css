@@ -114,3 +114,8 @@ html[data-theme="classic"] .section-head{margin-top:50px}
 #case-reflection-form{margin-top:20px}
 #case-reflection-form textarea{min-height:86px}
 #first-case-questions fieldset+fieldset{margin-top:18px}
+.mini-abc{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.mini-abc label{display:grid;gap:4px;font-weight:750}
+.mini-abc input{width:100%;min-height:44px;padding:8px;border:1px solid #cfd7e6;border-radius:8px}
+.opening-scene .opening-message{margin-bottom:13px;padding:10px 0 10px 12px;border-left:2px solid #f9bfdc}
+#interview-quiz-result,#experiment-feedback{margin:10px 0 0}
