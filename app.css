@@ -113,3 +113,4 @@ html[data-theme="classic"] .section-head{margin-top:50px}
 .training-review li span{display:block}
 #case-reflection-form{margin-top:20px}
 #case-reflection-form textarea{min-height:86px}
+#first-case-questions fieldset+fieldset{margin-top:18px}
