@@ -157,9 +157,15 @@ test('Im Schichtfall bestimmt die Gesprächsauswahl, was vor der Entscheidung si
   assert.match(briefing,/Was bleibt nach den Gesprächen offen/);
   assert.match(briefing,/Was wird sich zuerst ändern/);
   const review=render("firstCase={contacts:[0,1],questions:{0:0,1:0},hypothesis:'Planbarkeit',first:{option:0,reason:'Entwurf'}}; firstCasePage()");
-  assert.match(review,/Deine Vermutung vor den Gesprächen/);
+  assert.match(review,/Das dachte ich vorher/);
+  assert.match(review,/Das habe ich erfahren/);
+  assert.match(briefing,/class="interview-question"/);
   assert.match(review,/eingearbeiteten Springer/);
   assert.match(review,/id="interview-quiz"/);
+  const completed=render("firstCase={contacts:[0,1],questions:{0:0,1:0},hypothesis:'Planbarkeit',first:{option:0,reason:'Erster Entwurf'},second:{option:1,reason:'Zweite Begründung'},insight:{source:'0',sentence:'Mein überarbeiteter Satz'}}; firstCasePage()");
+  assert.match(completed,/Die entscheidende Information/);
+  assert.match(completed,/Mein Satz danach/);
+  assert.match(completed,/Mein überarbeiteter Satz/);
   for(const [option,expected] of ['Bonus wurde vier Wochen','sanken von 20 auf elf','lagen bei 19'].entries()){
     const next=render(`firstCase={contacts:[0,1],first:{option:${option},reason:'Entwurf'}}; firstCasePage()`);
     assert.ok(next.includes(expected));

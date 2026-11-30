@@ -284,13 +284,37 @@ function questionBriefing(contacts){
 
 function interviewAnswer(i, choice){
   const [question,answer]=caseQuestions[i][choice];
-  return `<article><h3>${esc(caseContacts[i].role)}</h3><strong>${esc(question)}</strong><p>${esc(answer)}</p></article>`;
+  return `<article class="interview-thread"><p class="interview-question"><strong>Du fragst</strong>${esc(question)}</p><div class="interview-answer"><h3>${esc(caseContacts[i].role)}</h3><p>${esc(answer)}</p></div></article>`;
+}
+
+function interviewContrast(contacts,showThreads=false){
+  const questions=firstCase.questions;
+  if(!questions)return '';
+  const discoveries=showThreads?contacts.map(i=>interviewAnswer(i,questions[i])).join(''):
+    contacts.map(i=>`<p><strong>${esc(caseContacts[i].role)}</strong><br>${esc(caseQuestions[i][questions[i]][1])}</p>`).join('');
+  return `<section class="first-case-comparison interview-contrast" aria-label="Vermutung und neue Informationen">
+    <article><h3>Das dachte ich vorher</h3><p>${esc(firstCase.hypothesis)}</p></article>
+    <article><h3>Das habe ich erfahren</h3>${discoveries}</article>
+  </section>`;
+}
+
+function insightMoment(contacts){
+  if(!firstCase.questions||!contacts)return '';
+  const insight=firstCase.insight;
+  const source=insight?.source;
+  return `<section class="case-insight"><h3>Was hat dein Urteil verändert oder bestärkt?</h3>
+    <form id="case-insight-form"><div class="field"><label for="case-insight-source">Welche Information war entscheidend?</label><select id="case-insight-source" name="source" required><option value="">Bitte wählen</option>
+    ${contacts.map(i=>`<option value="${i}" ${source===String(i)?'selected':''}>${esc(caseContacts[i].role)} · ${esc(caseQuestions[i][firstCase.questions[i]][0])}</option>`).join('')}
+    <option value="evidence" ${source==='evidence'?'selected':''}>Die Austrittsgespräche nach vier Wochen</option><option value="none" ${source==='none'?'selected':''}>Keine einzelne Information war entscheidend</option></select></div>
+    <div class="field"><label for="case-insight-sentence">Welchen Satz aus deiner zweiten Begründung möchtest du festhalten?</label><textarea id="case-insight-sentence" name="sentence" maxlength="3000" rows="2" required>${esc(insight?.sentence||'')}</textarea></div><button class="secondary" type="submit">Erkenntnis speichern</button></form>
+    ${insight?`<div class="first-case-comparison"><article><h3>Die entscheidende Information</h3>${source==='evidence'?'<p>Vier von sieben Befragten nannten kurzfristige Schichtänderungen.</p>':source==='none'?'<p>Keine einzelne Information war ausschlaggebend.</p>':interviewAnswer(Number(source),firstCase.questions[source])}</article><article><h3>Mein Satz danach</h3><p>${esc(insight.sentence)}</p></article></div>`:''}
+  </section>`;
 }
 
 function interviewReview(contacts){
   const questions=firstCase.questions;
   if(!questions)return '';
-  return `<section><h3>Deine Vermutung vor den Gesprächen</h3><p>${esc(firstCase.hypothesis)}</p>${firstCase.abc?.length?`<p><strong>Deine Mini-ABC-Ideen:</strong> ${esc(firstCase.abc.join(", "))}</p>`:""}
+  return `<section>${interviewContrast(contacts)}${firstCase.abc?.length?`<p><strong>Deine Mini-ABC-Ideen:</strong> ${esc(firstCase.abc.join(", "))}</p>`:""}
     <p>Welche Antwort hat deine Vermutung gestützt oder infrage gestellt?</p>
     <details class="academy-help"><summary>Die zwei Fragen ansehen, die du ausgelassen hast</summary><div class="academy-help-body">
     ${contacts.map(i=>interviewAnswer(i,1-questions[i])).join('')}</div></details></section>`;
@@ -319,11 +343,11 @@ function firstCasePage(){
   const questioning=!first&&contacts&&!firstCase.questions;
   const view=choosing?chooseCaseContacts():questioning?questionBriefing(contacts)+help('Bildimpuls: Was kannst du wirklich beobachten?','<p>Das Bild zeigt eine Schichtübergabe. Welche Frage würdest du stellen, um zu erfahren, ob sich Dienstpläne häufig ändern? Das Foto liefert dafür noch keinen Beleg.</p>'):phase===3
     ? '<p>'+ (first.option===second.option?'Du bist bei deiner ersten Entscheidung geblieben.':'Du hast deine Entscheidung geändert.') +'</p><div class="first-case-comparison">'+[[first,'Erste Entscheidung'],[second,'Entscheidung nach dem neuen Befund']].map(([entry,title])=>'<article><h3>'+title+'</h3><strong>'+esc(firstCaseOptions[entry.option].label)+'</strong><p>'+esc(entry.reason)+'</p></article>').join('')+'</div>'
-      + '<h3>Prüfe deine Begründung</h3><fieldset class="first-case-checks"><legend>Markiere, was du schon berücksichtigt hast.</legend>'+firstCaseChecks.map((label,i)=>'<label><input type="checkbox" data-case-check="'+i+'" '+(firstCase.checks?.includes(i)?'checked':'')+'> '+esc(label)+'</label>').join('')+'</fieldset>'
+      + insightMoment(contacts) + '<details class="academy-help"><summary>Begründung anhand der Kriterien prüfen</summary><div class="academy-help-body"><h3>Prüfe deine Begründung</h3><fieldset class="first-case-checks"><legend>Markiere, was du schon berücksichtigt hast.</legend>'+firstCaseChecks.map((label,i)=>'<label><input type="checkbox" data-case-check="'+i+'" '+(firstCase.checks?.includes(i)?'checked':'')+'> '+esc(label)+'</label>').join('')+'</fieldset></div></details>'
       + '<details class="academy-help"><summary>Beispiel einer begründeten Empfehlung ansehen</summary><div class="academy-help-body"><p>Ich teste in einem Schichtteam, ob frühere Dienstpläne die Planbarkeit verbessern. Im betroffenen Team gingen 15 % der Beschäftigten, im Vergleichsteam rund 7,1 %. Vier von sieben Befragten nannten kurzfristige Änderungen. Die Interviews zeigen, welches Problem ich zuerst prüfen würde. Die Gründe der fünf übrigen Personen sind offen. Nach 30 Tagen vergleiche ich kurzfristige Änderungen und die Rückmeldungen zur Planbarkeit mit dem Ausgangswert.</p></div></details>'
       + `<form id="case-reflection-form"><div class="field"><label for="case-reflection">Welcher Befund hat dein Urteil verändert oder bestärkt, und warum?</label><textarea id="case-reflection" name="case-reflection" maxlength="3000" rows="2">${esc(firstCase.reflection||"")}</textarea></div><button class="secondary" type="submit">Reflexion speichern</button></form>`
       + numberExperiment()+ '<div class="actions">'+button(firstCase.transfer?'Rückmeldung zum Anschlussfall öffnen':'Teste dein Urteil in einem neuen Fall','start-training-case')+button('Arbeitsprobe herunterladen','first-case-download','secondary')+button('Zweite Entscheidung bearbeiten','first-case-revise','secondary')+button('Mit anderen Gesprächen neu spielen','first-case-replay','secondary')+'</div>'
-    : (first?'<p><strong>Was nach den Gesprächen offenblieb:</strong> '+esc(first.openQuestion||'Keine Angabe')+'</p><p><strong>Deine erste Entscheidung:</strong> '+esc(firstCaseOptions[first.option].label)+'. '+esc(firstCaseOptions[first.option].followUp)+'</p>':'<div class="first-case-comparison">'+contacts.map(i=>interviewAnswer(i,firstCase.questions[i])).join('')+'</div><p>Die Sitzung beginnt. Welche Maßnahme empfiehlst du? Begründe deine Wahl mit den Falldaten und den Gesprächen.</p>')
+    : (first?'<p><strong>Was nach den Gesprächen offenblieb:</strong> '+esc(first.openQuestion||'Keine Angabe')+'</p><p><strong>Deine erste Entscheidung:</strong> '+esc(firstCaseOptions[first.option].label)+'. '+esc(firstCaseOptions[first.option].followUp)+'</p>':interviewContrast(contacts,true)+'<p>Die Sitzung beginnt. Welche Maßnahme empfiehlst du? Begründe deine Wahl mit den Falldaten und den Gesprächen.</p>')
       + '<form id="first-case-form"><fieldset class="first-case-options"><legend>Deine Entscheidung</legend>'
       + firstCaseOptions.map(({label},i)=>'<label><input type="radio" name="case-option" value="'+i+'" '+(firstCase.revision?.option===i?'checked':'')+' required> '+esc(label)+'</label>').join('')
       + '</fieldset><div class="field"><label for="case-reason">'+(first?'Begründung mit neuem Befund, Zielkonflikt und 30-Tage-Prüfung':'Begründung in zwei bis vier Sätzen')+'</label><textarea id="case-reason" name="case-reason" maxlength="3000" required>'+esc(firstCase.revision?.reason||'')+'</textarea></div>'
@@ -333,7 +357,7 @@ function firstCasePage(){
   return '<section class="first-case"><div class="first-case-heading"><div><button class="secondary" data-action="nav" data-id="path">← Startseite</button><p class="kicker">Interaktiver Übungsfall · ca. 7 Minuten</p><h1>Bonus gegen Fluktuation?</h1><p class="lead">Montag, 08:40 Uhr. In 20 Minuten beginnt die Geschäftsleitungsrunde. Die Geschäftsführerin will heute einen Bonus für das Schichtteam freigeben. Du bereitest die Empfehlung vor.</p><p class="mini">Deine Entscheidungen bleiben in diesem Browser.</p></div>'+taskPhoto(true)+'</div>'
     + '<ol class="first-case-progress" aria-label="Fortschritt">'+['Entscheiden','Neuen Befund prüfen','Urteil vergleichen'].map((label,i)=>'<li '+(i+1===phase?'aria-current="step"':'')+'>'+(i+1)+'. '+label+'</li>').join('')+'</ol>'
     + '<div class="panel first-case-panel"><h2 tabindex="-1" id="case-step">'+(choosing?'Mit wem sprichst du zuerst?':questioning?'Was willst du herausfinden?':['Erste Entscheidung treffen','Empfehlung überprüfen','Dein Urteil im Vergleich'][phase-1])+'</h2><p><strong>Ausgangslage:</strong> In sechs Monaten verließen 12 von durchschnittlich 80 Beschäftigten das Schichtteam. Im Vergleichsteam gingen 5 von 70. Schichtpläne und Teamleitung änderten sich gleichzeitig.</p>'
-    + (first?caseConsequences(first,contacts):'')+evidence+(phase===2?interviewQuiz+stakeholderPanel():"")+(first?interviewReview(contacts):'')+view
+    + (first?caseConsequences(first,contacts):'')+evidence+(phase===2?interviewQuiz+stakeholderPanel():"")+(phase===2?interviewReview(contacts):'')+view
     + (phase===3&&firstCase.previous?'<details class="academy-help"><summary>Mit dem vorherigen Durchlauf vergleichen</summary><div class="academy-help-body"><p><strong>Erste Entscheidung im vorherigen Durchlauf:</strong> '+esc(firstCaseOptions[firstCase.previous.option].label)+'</p><p>'+esc(firstCase.previous.reason)+'</p></div></details>':'')+'</div></section>';
 }
 
@@ -437,6 +461,18 @@ document.addEventListener('submit',ev=>{
     $('#experiment-feedback').textContent='Die Nennungen können ändern, welche Erklärung du zuerst prüfst. Die Gründe von fünf Personen bleiben unbekannt.';
     return;
   }
+  if(ev.target.id==='case-insight-form'){
+    ev.preventDefault();
+    const data=new FormData(ev.target);
+    const source=String(data.get('source'));
+    const sentence=String(data.get('sentence')||'').trim();
+    if(!sentence||!['evidence','none',...firstCase.contacts.map(String)].includes(source))return;
+    firstCase.insight={source,sentence};
+    if(saveFirstCase())toast('Erkenntnis gespeichert.');
+    render();
+    $('#case-insight-source')?.focus();
+    return;
+  }
   if(ev.target.id==='case-reflection-form'){
     ev.preventDefault();
     firstCase.reflection=String(new FormData(ev.target).get('case-reflection')||'').trim();
@@ -497,7 +533,8 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-ac
   const simulation=firstCase.contacts?'\n\nGespräche vor der Entscheidung: '+firstCase.contacts.map(i=>caseContacts[i].role).join(', ')+'\nVier Wochen später: '+caseOutcomes[first.option]:'';
   const interviews=firstCase.questions?'\n\nVermutung vor den Gesprächen: '+firstCase.hypothesis+'\nGestellte Fragen: '+firstCase.contacts.map(i=>caseQuestions[i][firstCase.questions[i]][0]).join(' / '):'';
   const experiment=firstCase.experiment?'\n\nAlternative Zahlen: '+firstCase.experiment:'';
-  const report=text+simulation+interviews+experiment+(reflection?'\n\nAbschlussreflexion: '+reflection:'');
+  const insight=firstCase.insight?'\n\nMein Satz danach: '+firstCase.insight.sentence:'';
+  const report=text+simulation+interviews+experiment+insight+(reflection?'\n\nAbschlussreflexion: '+reflection:'');
   const transfer=firstCase.transfer;
   downloadText('HR-Entscheidung-Schichtteam.txt',transfer?report+'\n\nAnschlussfall Führungsschulung: '+trainingOptions[transfer.option].label+'\n'+transfer.reason:report);
  }

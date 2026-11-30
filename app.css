@@ -119,3 +119,12 @@ html[data-theme="classic"] .section-head{margin-top:50px}
 .mini-abc input{width:100%;min-height:44px;padding:8px;border:1px solid #cfd7e6;border-radius:8px}
 .opening-scene .opening-message{margin-bottom:13px;padding:10px 0 10px 12px;border-left:2px solid #f9bfdc}
 #interview-quiz-result,#experiment-feedback{margin:10px 0 0}
+.interview-contrast>article{background:#f5f7fc;color:#12295a}
+.interview-contrast>article+article{background:#fff}
+.interview-thread+.interview-thread{margin-top:14px}
+.interview-thread .interview-question{margin:0 0 8px auto;padding:9px 12px;width:fit-content;max-width:100%;color:#12295a;background:#e9effa;border-radius:12px 12px 2px 12px}
+.interview-question strong{display:block;font-size:.78rem}
+.interview-answer{padding:10px 12px;background:#f5f7fc;color:#12295a;border-radius:12px 12px 12px 2px}
+.interview-answer h3{font-size:.9rem;margin:0}
+.interview-answer p{margin:4px 0 0;color:#293e61}
+.case-insight{margin:22px 0;padding:16px;border:1px solid #dbe4f5;border-radius:14px}
